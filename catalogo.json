@@ -1,0 +1,1520 @@
+{
+  "gerado_em": "2026-12-26",
+  "conta": "@suuh.anselmo",
+  "cobertura": {
+    "total_contado": 3022,
+    "retornados": 2590,
+    "reels_retornados": 1123,
+    "reels_filme_serie": 18,
+    "titulos_confirmados": 30,
+    "duvidosos": 8,
+    "observacao": "O Instagram contou 3.022 salvos, mas retornou 2.590 na varredura completa de 26/12/2026 (432 não retornados pela plataforma, limitação conhecida). Dos retornados, 1.123 são Reels; 239 passaram por análise profunda (legenda, hashtags, conta, coleção 'filmes' e media-understanding); 18 Reels tratam de filme/série, gerando 30 títulos confirmados. Streaming e pôsteres checados em 26/12/2026."
+  },
+  "titulos": [
+    {
+      "id": "amarracao-do-amor",
+      "titulo_pt": "Amarração do Amor",
+      "titulo_original": "Amarração do Amor",
+      "tipo": "filme",
+      "ano": 2021,
+      "duracao": "81 min",
+      "generos": [
+        "Comédia",
+        "Romance"
+      ],
+      "sinopse": "Bebel e Lucas querem um casamento simples, mas as famílias transformam a festa numa disputa de tradições: a dela é judaica, a dele é da umbanda. Entre sogros, rituais e confusões, o casal tenta provar que o amor pode conviver com as duas fés.",
+      "poster_url": "https://image.tmdb.org/t/p/w300_and_h450_face/5yTpx1nE5PM8DhVxWVIq4ikKZc2.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Prime Video"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.carolinefioratti.com/films-and-series",
+          "https://pt.wikipedia.org/wiki/Amarra%C3%A7%C3%A3o_do_Amor",
+          "https://www.peekr.app/en/title/movie/671119-love-spell"
+        ],
+        "gratis": [],
+        "observacao": "Site da diretora indica Prime Video como onde assistir; o filme estreou no streaming com exclusividade no Prime Video em 14/12/2021."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript na lista '13 filmes': 'Amarração do amor'"
+    },
+    {
+      "id": "amores-materialistas",
+      "titulo_pt": "Amores Materialistas",
+      "titulo_original": "Materialists",
+      "tipo": "filme",
+      "ano": 2025,
+      "duracao": "116 min",
+      "generos": [
+        "Romance",
+        "Drama",
+        "Comédia"
+      ],
+      "sinopse": "Lucy é uma casamenteira de Nova York que trata o amor como conta: altura, renda e idade entram na planilha dos clientes. Quando surge um pretendente rico e aparentemente perfeito ao mesmo tempo em que o ex, um ator sem grana, reaparece, ela precisa decidir o que realmente vale num relacionamento.",
+      "poster_url": "https://br.web.img2.acsta.net/c_310_420/img/2e/23/2e238da35f337f40bc5f448f8c5b37d1.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [
+          "Prime Video"
+        ],
+        "assinatura": [
+          "HBO Max"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-326585/",
+          "https://cinapp.com.br/en/filmes/amores-materialistas-2025/"
+        ],
+        "gratis": [],
+        "observacao": "AdoroCinema indica HBO Max (também via Claro tv+) por assinatura e aluguel no Prime Video a partir de R$ 5,90."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DTqhmbACT18/",
+          "username": "precisamosassistir"
+        }
+      ],
+      "evidencia": "legenda: 'Filme: Amores Materialistas'"
+    },
+    {
+      "id": "as-maes-dos-pinguins",
+      "titulo_pt": "As Mães dos Pinguins",
+      "titulo_original": "Matki pingwinów",
+      "tipo": "serie",
+      "ano": 2024,
+      "duracao": "2 temporadas · 12 episódios · ~50 min/ep",
+      "generos": [
+        "Drama",
+        "Comédia",
+        "Família"
+      ],
+      "sinopse": "Kama, lutadora de MMA e mãe solo, vê o filho Jaś, autista, ser transferido para uma escola inclusiva e precisa lidar com o diagnóstico, com os outros pais e com a própria resistência. Na segunda temporada, o grupo de pais decide abrir a própria escola e esbarra na burocracia e no cansaço de manter o projeto de pé.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Netflix"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://trecobox.com.br/en/as-maes-dos-pinguins-2-estreia-hoje-netflix/",
+          "https://watchwithvpn.com/tv-shows/the-mothers-of-penguins"
+        ],
+        "gratis": [],
+        "observacao": "Série polonesa da Netflix (citada como filme no Reel, mas é série). A 2ª temporada entrou no catálogo brasileiro em 21/10/2026, com áudio em português."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DWmcBrfj9jy/",
+          "username": "cenasatipicas"
+        }
+      ],
+      "evidencia": "legenda: filmes como “Matki Pinguinów – As Mães dos Pinguins”"
+    },
+    {
+      "id": "besouro",
+      "titulo_pt": "Besouro",
+      "titulo_original": "Besouro",
+      "tipo": "filme",
+      "ano": 2009,
+      "duracao": "94 min",
+      "generos": [
+        "Ação",
+        "Drama",
+        "Biografia"
+      ],
+      "sinopse": "No Recôncavo Baiano dos anos 1920, Manoel Henrique Pereira, o Besouro Mangangá, usa a capoeira e a fama de corpo fechado para enfrentar fazendeiros e a opressão contra os negros mesmo décadas após a abolição. O filme mistura a lenda do capoeirista com misticismo e romance.",
+      "poster_url": "https://br.web.img2.acsta.net/c_310_420/medias/nmedia/18/87/30/23/19874094.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "http://www.teindiquei.com.br/filme-detalhes.php?id=23854",
+          "https://www.adorocinema.com/filmes/filme-177506/"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026: base brasileira consultada afirma que nenhum streaming tem o título no Brasil e o AdoroCinema não lista opção de assistir."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'Besouro'"
+    },
+    {
+      "id": "bridgerton",
+      "titulo_pt": "Bridgerton",
+      "titulo_original": "Bridgerton",
+      "tipo": "serie",
+      "ano": 2020,
+      "duracao": "4 temporadas · 32 episódios · ~60 min/ep",
+      "generos": [
+        "Drama de época",
+        "Romance"
+      ],
+      "sinopse": "Na Londres da Regência, os oito irmãos Bridgerton entram no mercado de casamentos da alta sociedade, entre bailes, escândalos e os folhetins da misteriosa Lady Whistledown. Cada temporada acompanha o romance de um dos irmãos, com muito luxo e fofoca.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/20/11/04/11/32/4052345.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Netflix"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://pipocacritica.com.br/bridgerton-onde-assistir",
+          "https://www.adorocinema.com/series/serie-23886/",
+          "https://cinapp.com.br/en/series/bridgerton-2020/"
+        ],
+        "gratis": [],
+        "observacao": "Exclusivo da Netflix no Brasil, com as 4 temporadas completas (a 5ª estreia em 2027); sem aluguel/compra confirmado."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C7PF13Tuqf7/",
+          "username": "malubelli"
+        }
+      ],
+      "evidencia": "on_screen: Pra quem gostou de \"Bridgerton\", experimente assistir esses daqui também"
+    },
+    {
+      "id": "cafundo",
+      "titulo_pt": "Cafundó",
+      "titulo_original": "Cafundó",
+      "tipo": "filme",
+      "ano": 2005,
+      "duracao": "102 min",
+      "generos": [
+        "Drama",
+        "Biografia"
+      ],
+      "sinopse": "João de Camargo, homem negro liberto da escravidão, atravessa o Brasil em transformação entre o fim do século XIX e o início do XX, em Sorocaba. Suas visões e curas o transformam em lenda popular, o Preto Velho milagreiro, entre a fé católica e as raízes africanas.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/210/173/21017394_20130703171234563.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.teindiquei.com.br/filme-detalhes.php?id=32642",
+          "https://www.adorocinema.com/filmes/filme-116382/"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026: base brasileira consultada afirma que nenhum streaming tem o título no Brasil e o AdoroCinema não lista opção de assistir."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes Para quem é Do axé assistir': 'Cafundó'"
+    },
+    {
+      "id": "carmem",
+      "titulo_pt": "Carmem",
+      "titulo_original": "Carmem",
+      "tipo": "serie",
+      "ano": 1987,
+      "duracao": "1 temporada · 191 capítulos · ~60 min/ep",
+      "generos": [
+        "Drama",
+        "Fantasia",
+        "Romance"
+      ],
+      "sinopse": "Novela da Rede Manchete escrita por Glória Perez: Carmem, jovem ambiciosa do subúrbio carioca injustamente presa por culpa do namorado contrabandista, faz um pacto com uma Pombagira em troca de poder de sedução e ascensão. A condição é não se apaixonar, e é aí que o acordo começa a cobrar seu preço.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://heloisatolipan.com.br/tv/lucelia-santos-fala-como-foi-ser-candidata-das-saudades-da-neta-e-relembra-novela-em-que-fora-a-pombagira/",
+          "https://pt.wikipedia.org/wiki/Carmem_(telenovela)"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026. Novela da extinta Rede Manchete (1987-1988); reportagem sobre a protagonista aponta que dificilmente voltará ao ar por causa da falência da emissora, e nenhuma plataforma foi encontrada."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript: 'Carmem novela'"
+    },
+    {
+      "id": "divaldo-o-mensageiro-da-paz",
+      "titulo_pt": "Divaldo: O Mensageiro da Paz",
+      "titulo_original": "Divaldo: O Mensageiro da Paz",
+      "tipo": "filme",
+      "ano": 2019,
+      "duracao": "119 min",
+      "generos": [
+        "Drama",
+        "Biografia"
+      ],
+      "sinopse": "Cinebiografia do médium baiano Divaldo Franco, acompanhado da infância no interior da Bahia até se tornar uma das vozes mais conhecidas do espiritismo no Brasil. O filme mostra os conflitos com a família e com a Igreja, e o caminho que o levou ao trabalho social e às palestras que marcaram sua vida.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/19/05/14/21/39/4747107.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://guatambutravel.com/blog/filmes-espiritas-brasileiros-guia-para-assistir",
+          "https://www.adorocinema.com/filmes/filme-274237/"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026. Fonte brasileira recente indica que o filme estava fora do streaming em maio de 2025 (TechTudo) e a ficha do AdoroCinema não lista plataforma; há listagem no Google Play, mas sem confirmação de oferta de aluguel/compra no Brasil."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'Divaldo O mensageiro Da paz'"
+    },
+    {
+      "id": "escrava-anastacia",
+      "titulo_pt": "Escrava Anastácia",
+      "titulo_original": "Escrava Anastácia",
+      "tipo": "serie",
+      "ano": 1990,
+      "duracao": "1 temporada · 4 episódios · ~50 min/ep",
+      "generos": [
+        "Drama histórico",
+        "Biografia"
+      ],
+      "sinopse": "Minissérie da Rede Manchete sobre Anastácia, jovem africana capturada e trazida à força para o Brasil colonial. Entre castigos, humilhações e a violência da escravidão, ela se torna conhecida pela fé e pelo dom de curar, virando símbolo de resistência.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://uk.usflicks.com/show/escrava-anast-cia-vid-30488007",
+          "https://pt.wikipedia.org/wiki/Escrava_Anast%C3%A1cia_(miniss%C3%A9rie)"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026. É minissérie de TV (Rede Manchete, 1990), não filme; cópias avulsas no YouTube não foram listadas por não serem oferta oficial verificada."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript na lista '13 filmes': 'A escrava Anastácia'"
+    },
+    {
+      "id": "eternidade",
+      "titulo_pt": "Eternidade",
+      "titulo_original": "Eternity",
+      "tipo": "filme",
+      "ano": 2025,
+      "duracao": "114 min",
+      "generos": [
+        "Romance",
+        "Comédia",
+        "Drama",
+        "Fantasia"
+      ],
+      "sinopse": "Depois de morrer, Joan chega a uma espécie de estação do além onde cada alma tem uma semana para escolher como passará a eternidade. Lá ela reencontra o marido com quem viveu por décadas e também o primeiro amor, morto jovem e que esperou por ela esse tempo todo, e precisa decidir com quem ficar para sempre.",
+      "poster_url": "https://thumb.wikimedia.org/wikipedia/id/thumb/6/6b/Eternity_film_poster.jpg/250px-Eternity_film_poster.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [
+          "Amazon Video",
+          "Apple TV Store"
+        ],
+        "assinatura": [
+          "Apple TV+"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://playmark.tv/pt/media/movie/1259102",
+          "https://tv.apple.com/br/movie/eternidade/umc.cmc.4dlymcfscta2oo4u1whkzaqpl"
+        ],
+        "gratis": [],
+        "observacao": "Estreou nos cinemas brasileiros em 04/12/2025 e chegou ao Apple TV+ em fevereiro de 2026; no Brasil também aparece para aluguel/compra digital."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DU9C0ujEp4x/",
+          "username": "instacinefilos"
+        }
+      ],
+      "evidencia": "clips from the Apple TV+ film 'Eternidade'"
+    },
+    {
+      "id": "fitas",
+      "titulo_pt": "Fitas",
+      "titulo_original": "Loop",
+      "tipo": "filme",
+      "ano": 2020,
+      "duracao": "9 min",
+      "generos": [
+        "Animação",
+        "Drama",
+        "Família"
+      ],
+      "sinopse": "Curta da Pixar em que Marcus, um menino que não para de falar, é colocado numa canoa com Renee, uma menina autista não verbal, durante um passeio de acampamento. Sem conseguir se comunicar do jeito habitual, ele aprende aos poucos a prestar atenção nos sons, gestos e ritmos dela.",
+      "poster_url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Loop_Short_Film_Poster.png/250px-Loop_Short_Film_Poster.png",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Disney+"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://autismoerealidade.org.br/blog/fitas-e-os-lacos-possiveis-com-autistas-nao-verbais/",
+          "https://quindim.com.br/blog/filmes-sobre-autismo-para-criancas-e-jovens/"
+        ],
+        "gratis": [],
+        "observacao": "Curta-metragem SparkShorts da Pixar, disponível no Disney+ brasileiro."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/CuprZ5oJH_m/",
+          "username": "atypicalautism.br"
+        }
+      ],
+      "evidencia": "on_screen: Fitas (Disney+) em '3 filmes curtos'"
+    },
+    {
+      "id": "flutuar",
+      "titulo_pt": "Flutuar",
+      "titulo_original": "Float",
+      "tipo": "filme",
+      "ano": 2019,
+      "duracao": "7 min",
+      "generos": [
+        "Animação",
+        "Drama",
+        "Família",
+        "Fantasia"
+      ],
+      "sinopse": "Um pai descobre que o filho pequeno consegue flutuar e, com medo dos olhares dos outros, passa a escondê-lo e a tentar mantê-lo no chão. Num passeio ao parque, ele precisa escolher entre continuar reprimindo o menino ou aceitar o jeito dele de ser.",
+      "poster_url": "https://thumb.wikimedia.org/wikipedia/en/thumb/3/33/PixarFloat2019Poster.jpeg/250px-PixarFloat2019Poster.jpeg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Disney+"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://autismoerealidade.org.br/blog/float-e-o-poder-da-diferenca/",
+          "https://quindim.com.br/blog/filmes-sobre-autismo-para-criancas-e-jovens/"
+        ],
+        "gratis": [],
+        "observacao": "Curta-metragem SparkShorts da Pixar, disponível no Disney+ brasileiro desde 2020."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/CuprZ5oJH_m/",
+          "username": "atypicalautism.br"
+        }
+      ],
+      "evidencia": "on_screen: Flutuar (Disney+) em '3 filmes curtos'"
+    },
+    {
+      "id": "m8-quando-a-morte-socorre-a-vida",
+      "titulo_pt": "M8 - Quando a Morte Socorre a Vida",
+      "titulo_original": "M8 - Quando a Morte Socorre a Vida",
+      "tipo": "filme",
+      "ano": 2020,
+      "duracao": "84 min",
+      "generos": [
+        "Drama",
+        "Suspense"
+      ],
+      "sinopse": "Maurício, jovem negro e cotista, entra numa prestigiada faculdade federal de medicina e, na aula de anatomia, fica obcecado pelo corpo negro identificado apenas como M8. Ele passa a investigar quem era aquele homem, confrontando o racismo e a desumanização de corpos negros. Um drama brasileiro de Jeferson De sobre ancestralidade e desigualdade.",
+      "poster_url": "https://br.web.img2.acsta.net/c_150_200/pictures/19/12/15/14/59/3401124.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [
+          "Apple TV"
+        ],
+        "assinatura": [
+          "Netflix"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.tjmg.jus.br/portal-tjmg/informes/tj-indica-mes-da-consciencia-negra.htm",
+          "https://www.festivaldorio.com.br/br/noticias/premiere-brasil-saiba-onde-assistir-a-todos-os-filmes-premiados-no-festival-do-rio-que-estao-disponiveis-no-streaming",
+          "https://www.linkedin.com/posts/migdal-filmes_m8-cinemabrasileiro-activity-7534270335697940480-ckOz"
+        ],
+        "gratis": [],
+        "observacao": "Estreou no Festival do Rio em 2019 e foi lançado comercialmente em 2020; Apple TV indicado pela produtora em dez/2026."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'Quando a morte Socorre a vida'"
+    },
+    {
+      "id": "nossas-noites",
+      "titulo_pt": "Nossas Noites",
+      "titulo_original": "Our Souls at Night",
+      "tipo": "filme",
+      "ano": 2017,
+      "duracao": "103 min",
+      "generos": [
+        "Drama",
+        "Romance"
+      ],
+      "sinopse": "Addie e Louis são vizinhos viúvos numa cidadezinha e quase não se falam, até que ela bate à porta dele com uma proposta direta: passarem as noites juntos, só para conversar e espantar a solidão. O combinado estranho vira, aos poucos, uma relação de cumplicidade e carinho na velhice.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/17/09/15/13/03/0368624.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Netflix"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-240960/",
+          "https://cinapp.com.br/en/filmes/nossas-noites-2017/"
+        ],
+        "gratis": [],
+        "observacao": "Filme original Netflix; AdoroCinema indica exibição na Netflix (também via Claro tv+)."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DYWzV4uO0Kn/",
+          "username": "penhapsicanalista"
+        }
+      ],
+      "evidencia": "legenda: 'No filme Nossas Noites'"
+    },
+    {
+      "id": "o-amuleto-de-ogum",
+      "titulo_pt": "O Amuleto de Ogum",
+      "titulo_original": "O Amuleto de Ogum",
+      "tipo": "filme",
+      "ano": 1974,
+      "duracao": "112 min",
+      "generos": [
+        "Drama",
+        "Crime"
+      ],
+      "sinopse": "Gabriel, menino nordestino que perde o pai e o irmão assassinados, é levado pela mãe a um terreiro de umbanda e recebe um amuleto de Ogum para fechar o corpo. Adulto, ele entra para o submundo do crime na Baixada Fluminense acreditando ser intocável, numa história contada como lenda por um violeiro cego.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "http://www.teindiquei.com.br/filme-detalhes.php?id=86234",
+          "https://mubi.com/pt/br/films/the-amulet-of-ogum"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026. A MUBI informa que o filme não está em exibição na plataforma no momento e base brasileira de disponibilidade não lista nenhum streaming com o título no país; menções antigas a Sesc Digital/Spcine Play não se confirmaram como catálogo atual."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'O amuleto de Ogum'"
+    },
+    {
+      "id": "o-melhor-torcedor-do-mundo",
+      "titulo_pt": "O Melhor Torcedor do Mundo",
+      "titulo_original": "Wochenendrebellen",
+      "tipo": "filme",
+      "ano": 2023,
+      "duracao": "109 min",
+      "generos": [
+        "Comédia dramática",
+        "Esporte",
+        "Família"
+      ],
+      "sinopse": "Baseado numa história real alemã: Jason, menino autista de dez anos, aceita se esforçar na escola se o pai, Mirco, ajudá-lo a escolher um time de futebol para torcer. Mas a escolha só vale depois de visitar os estádios dos 56 clubes das três principais divisões do país, numa jornada de regras, imprevistos e aproximação entre pai e filho.",
+      "poster_url": "https://upload.wikimedia.org/wikipedia/en/thumb/9/90/Weekend_Rebels_poster.jpg/250px-Weekend_Rebels_poster.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Looke"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://canaltech.com.br/cinema/looke-em-outubro-tem-o-melhor-torcedor-do-mundo-e-mais-novidades/",
+          "https://www.coelhonocinema.com.br/search/label/Looke"
+        ],
+        "gratis": [],
+        "observacao": "Original Looke no Brasil desde outubro de 2024; resenha brasileira de setembro de 2025 ainda o indicava dentro da plataforma Looke. Não foi encontrada confirmação mais recente de permanência no catálogo em dezembro de 2026."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DVB6FonkrLP/",
+          "username": "neuropsicolux"
+        },
+        {
+          "url": "https://www.instagram.com/reel/DXt4KLKDGtj/",
+          "username": "vi_e_indico"
+        }
+      ],
+      "evidencia": "legenda: Dica de Filme: O Melhor Torcedor do Mundo"
+    },
+    {
+      "id": "o-pagador-de-promessas",
+      "titulo_pt": "O Pagador de Promessas",
+      "titulo_original": "O Pagador de Promessas",
+      "tipo": "filme",
+      "ano": 1962,
+      "duracao": "98 min",
+      "generos": [
+        "Drama"
+      ],
+      "sinopse": "Zé do Burro promete carregar uma cruz até uma igreja de Salvador depois que seu burro de estimação se recupera de um ferimento, mas a promessa foi feita num terreiro de candomblé. Ao chegar, o padre se recusa a deixá-lo entrar, e sua fé simples vira alvo de intolerância, curiosidade e exploração. É um clássico brasileiro sobre religiosidade popular e preconceito.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/27/69/19873833.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Globoplay"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.cinemadebuteco.com.br/listas/filmes-brasileiros-indicados-ao-oscar/",
+          "https://popcinenow.com/melhores-filmes-globoplay/"
+        ],
+        "gratis": [],
+        "observacao": "Catálogo conferido via JustWatch Brasil em 27/11/2026; parte do acervo Telecine pode depender do plano."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'O pagador de Promessas'"
+    },
+    {
+      "id": "os-odiados-do-casamento",
+      "titulo_pt": "Os Odiados do Casamento",
+      "titulo_original": "The People We Hate at the Wedding",
+      "tipo": "filme",
+      "ano": 2022,
+      "duracao": "99 min",
+      "generos": [
+        "Comédia",
+        "Romance"
+      ],
+      "sinopse": "Os irmãos Alice e Paul, cheios de ressentimentos, viajam com a mãe dos Estados Unidos para a Inglaterra para o casamento da meia-irmã rica, Eloise. O reencontro força a família a encarar mágoas antigas e segredos mal resolvidos. Entre constrangimentos e confusões, surge também uma chance de reconciliação.",
+      "poster_url": "https://image.tmdb.org/t/p/w342/kQZKw9jetOInPPdSZgbKFxJALHc.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Prime Video"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://cinapp.com.br/en/filmes/os-odiados-do-casamento-2022/"
+        ],
+        "gratis": [],
+        "observacao": "Também aparece na versão do Prime Video com anúncios; disponibilidade no Brasil atualizada em 25/12/2026."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DDaRS5Fhxda/",
+          "username": "primevideobr"
+        }
+      ],
+      "evidencia": "legenda: '🎥: #OsOdiadosDoCasamento'"
+    },
+    {
+      "id": "os-roses-ate-que-a-morte-os-separe",
+      "titulo_pt": "Os Roses: Até Que a Morte os Separe",
+      "titulo_original": "The Roses",
+      "tipo": "filme",
+      "ano": 2025,
+      "duracao": "105 min",
+      "generos": [
+        "Comédia",
+        "Drama"
+      ],
+      "sinopse": "Ivy e Theo parecem o casal perfeito, até a carreira dele desmoronar enquanto a dela decola. A inversão de papéis acende competição, ressentimento e uma guerra doméstica cada vez mais cruel e engraçada. É uma releitura moderna de A Guerra dos Roses, com Olivia Colman e Benedict Cumberbatch.",
+      "poster_url": "https://br.web.img3.acsta.net/c_150_200/img/b1/76/b176b1012dd35baf9169c3330a67b71c.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Disney+"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://disneyplusbrasil.com.br/lancamentos-do-disney-em-novembro-de-2025-lista-completa-e-atualizada/",
+          "https://disneyplusbrasil.com.br/2-filmes-sao-destaque-entre-os-lancamentos-da-semana-no-disney-17-a-23-de-novembro/"
+        ],
+        "gratis": [],
+        "observacao": "Estreou no Disney+ Brasil em 20/11/2025."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DabnTWGs98j/",
+          "username": "vi_e_indico"
+        }
+      ],
+      "evidencia": "legenda: 'Filme: Os Roses - Até Que a Morte os Separe (2025)'"
+    },
+    {
+      "id": "parceiras-no-crime",
+      "titulo_pt": "Parceiras no Crime",
+      "titulo_original": "Ride or Die",
+      "tipo": "serie",
+      "ano": 2026,
+      "duracao": "1 temporada · 8 episódios · ~52 min/ep",
+      "generos": [
+        "Ação",
+        "Comédia",
+        "Espionagem"
+      ],
+      "sinopse": "Debbie descobre que Judith, sua melhor amiga aparentemente comum, é na verdade uma assassina profissional de uma organização secreta. Quando as duas viram alvo de um inimigo misterioso, fogem juntas pela Europa tentando sobreviver e entender a conspiração. A série mistura ação e humor com a amizade das protagonistas no centro.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/img/af/d3/afd3b99b70da74cac63007459f028d1c.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Prime Video"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://cinapp.com.br/en/series/ride-or-die-2026/",
+          "https://www.adorocinema.com/series/serie-35738/"
+        ],
+        "gratis": [],
+        "observacao": "Também na versão do Prime Video com anúncios; série cancelada após 1 temporada. Disponibilidade no Brasil atualizada em 22/12/2026."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DZWDRwyMglR/",
+          "username": "dicas_pra_maratonar"
+        }
+      ],
+      "evidencia": "Parceiras no Crime (Ride or Die) é a nova série de comédia e ação do Prime Video"
+    },
+    {
+      "id": "piper-descobrindo-o-mundo",
+      "titulo_pt": "Piper: Descobrindo o Mundo",
+      "titulo_original": "Piper",
+      "tipo": "filme",
+      "ano": 2016,
+      "duracao": "6 min",
+      "generos": [
+        "Animação",
+        "Família"
+      ],
+      "sinopse": "Um filhote de maçarico precisa aprender a procurar comida sozinho na areia da praia, mas morre de medo das ondas. Observando um caranguejo eremita, ele descobre um jeito novo de enfrentar a água. Curta-metragem da Pixar exibido nos cinemas junto com Procurando Dory.",
+      "poster_url": "https://br.web.img3.acsta.net/c_150_200/pictures/16/04/07/17/19/390832.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Disney+"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.prisma.de/streaming/Piper-m5v1WE7D0"
+        ],
+        "gratis": [],
+        "observacao": "Curta-metragem da Pixar; o Reel já indicava Disney+ e base JustWatch atualizada em 26/12/2026 confirma Disney+."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/CuprZ5oJH_m/",
+          "username": "atypicalautism.br"
+        }
+      ],
+      "evidencia": "on_screen: Piper (Disney+) em '3 filmes curtos'"
+    },
+    {
+      "id": "quilombo",
+      "titulo_pt": "Quilombo",
+      "titulo_original": "Quilombo",
+      "tipo": "filme",
+      "ano": 1984,
+      "duracao": "119 min",
+      "generos": [
+        "Drama",
+        "Histórico"
+      ],
+      "sinopse": "No século XVII, pessoas escravizadas fogem de um engenho pernambucano e chegam ao Quilombo dos Palmares, uma sociedade livre em formação. O filme de Cacá Diegues acompanha Ganga Zumba e, depois, Zumbi na resistência contra o cerco colonial português. Um épico brasileiro sobre liberdade e luta negra.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/15/12/04/14/58/282849.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-591/",
+          "https://unarr.app/es/title/quilombo-1984-223241"
+        ],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'Quilombo'"
+    },
+    {
+      "id": "santo-forte",
+      "titulo_pt": "Santo Forte",
+      "titulo_original": "Santo Forte",
+      "tipo": "filme",
+      "ano": 1999,
+      "duracao": "80 min",
+      "generos": [
+        "Documentário"
+      ],
+      "sinopse": "Eduardo Coutinho conversa com moradores da Vila Parque da Cidade, na Gávea, sobre como vivem a fé no dia a dia. Católicos, umbandistas e evangélicos contam, dentro de casa, suas experiências com santos, orixás e o Espírito Santo, num retrato íntimo da religiosidade popular brasileira.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/medias/nmedia/18/87/34/35/19874517.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Netflix",
+          "Globoplay"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Catálogo indicado por fonte brasileira de junho de 2025; conferir na plataforma.",
+        "fontes": [
+          "https://blogdaboitempo.com.br/2025/06/19/seis-filmes-para-comemorar-o-dia-do-cinema-brasileiro-e-livros-da-boitempo-para-se-aprofundar-nos-temas/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'Santo forte'"
+    },
+    {
+      "id": "schmigadoon",
+      "titulo_pt": "Schmigadoon!",
+      "titulo_original": "Schmigadoon!",
+      "tipo": "serie",
+      "ano": 2021,
+      "duracao": "2 temporadas · 12 episódios · ~30 min/ep",
+      "generos": [
+        "Comédia",
+        "Musical",
+        "Romance"
+      ],
+      "sinopse": "Um casal de médicos em crise vai parar numa cidadezinha encantada onde todos vivem como num musical dos anos 1940, cantando e dançando a qualquer momento. Para conseguir sair de lá, os dois precisam encontrar o amor verdadeiro — e, na segunda temporada, o cenário muda para um musical mais sombrio, inspirado nos anos 1960 e 1970.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Apple TV+"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Grafia correta: Schmigadoon! (a legenda trazia 'Schimigadoon!'). Também consta como canal Apple TV no Prime Video no Brasil.",
+        "fontes": [
+          "https://unarr.app/de/title/schmigadoon-2021-79856/season/2",
+          "https://www.apple.com/tv-pr/originals/schmigadoon/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DXVdSMZjCTh/",
+          "username": "vi_e_indico"
+        }
+      ],
+      "evidencia": "legenda: 'Schimigadoon! (2021-2023) ... Onde assistir: Apple TV #serie'"
+    },
+    {
+      "id": "sonic-3-o-filme",
+      "titulo_pt": "Sonic 3: O Filme",
+      "titulo_original": "Sonic the Hedgehog 3",
+      "tipo": "filme",
+      "ano": 2024,
+      "duracao": "110 min",
+      "generos": [
+        "Ação",
+        "Aventura",
+        "Comédia",
+        "Família"
+      ],
+      "sinopse": "Sonic, Tails e Knuckles enfrentam Shadow, um ouriço poderoso e cheio de mágoa do passado, que se alia aos Robotnik. Para proteger o planeta, o trio precisa de uma aliança improvável e de encarar escolhas difíceis sobre vingança e amizade.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/24/01/23/19/39/5587494.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Paramount+",
+          "Netflix"
+        ],
+        "aluguel_compra": [
+          "Prime Video",
+          "Apple TV"
+        ],
+        "gratis": [],
+        "observacao": "Também na Claro tv+ (TV por assinatura).",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-300949/",
+          "https://www.claro.com.br/blog/tv/sonic-3"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DY3JviLN_3p/",
+          "username": "mths_pstr14"
+        }
+      ],
+      "evidencia": "on_screen: Sonic the Hedgehog 3 (2024) - IMDb; transcript: por exemplo o filme do Sonic três"
+    },
+    {
+      "id": "tenda-dos-milagres",
+      "titulo_pt": "Tenda dos Milagres",
+      "titulo_original": "Tenda dos Milagres",
+      "tipo": "filme",
+      "ano": 1977,
+      "duracao": "132 min",
+      "generos": [
+        "Drama",
+        "Histórico"
+      ],
+      "sinopse": "Na Salvador do início do século XX, Pedro Archanjo, bedel da Faculdade de Medicina e homem do candomblé, defende a cultura afro-brasileira e a mistura de raças contra o racismo da elite. Décadas depois, a visita de um pesquisador estrangeiro faz a cidade redescobrir — e disputar — a memória dele. Adaptação do romance de Jorge Amado.",
+      "poster_url": "https://image.tmdb.org/t/p/w500/sanbU3WYyJYRMSoOTJmcd86rLqZ.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Sem streaming no Brasil em 26/12/2026 (filme de 1977; não confundir com a minissérie da Globo de 1985).",
+        "fontes": [
+          "https://www.teindiquei.com.br/filme-detalhes.php?id=201764"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript na lista '13 filmes': 'Tenda dos milagres'"
+    },
+    {
+      "id": "um-amor-no-paraiso",
+      "titulo_pt": "Um Amor no Paraíso",
+      "titulo_original": "천국보다 아름다운 (Heavenly Ever After)",
+      "tipo": "serie",
+      "ano": 2025,
+      "duracao": "1 temporada · 12 episódios · ~70 min/ep",
+      "generos": [
+        "Romance",
+        "Fantasia",
+        "Drama",
+        "Comédia"
+      ],
+      "sinopse": "Ao morrer aos 80 anos, Hae-sook escolhe chegar ao céu com a aparência que tinha em vida — e reencontra o marido, que voltou a ter uns 30 anos e trabalha entregando cartas de desejos. Entre o estranhamento e o carinho, o casal reaprende a viver junto no além. Dorama coreano.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/img/d0/6e/d06e8eef6f1e5c60a587f7ef512b2256.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Netflix"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "",
+        "fontes": [
+          "https://alertanerd.com.br/dorama/dorama-um-amor-no-paraiso/",
+          "https://lazersemfronteiras.com.br/um-amor-no-paraiso/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DdzxMp6z7Z2/",
+          "username": "samyracine"
+        }
+      ],
+      "evidencia": "legenda: 'UM AMOR NO PARAÍSO ... 1 temporada — 12 episódios'"
+    },
+    {
+      "id": "washington-black",
+      "titulo_pt": "Washington Black",
+      "titulo_original": "Washington Black",
+      "tipo": "serie",
+      "ano": 2025,
+      "duracao": "1 temporada · 8 episódios · ~45 min/ep",
+      "generos": [
+        "Drama",
+        "Aventura",
+        "Histórico"
+      ],
+      "sinopse": "No século XIX, Wash, um menino escravizado numa plantação de açúcar em Barbados com talento para a ciência, foge numa máquina voadora e atravessa o mundo perseguido. Entre inventores, protetores e caçadores, ele busca liberdade e um lugar para ser quem é. Minissérie baseada no romance de Esi Edugyan.",
+      "poster_url": "https://lumiere-a.akamaihd.net/v1/images/washington_black_-_disney_5_5f9ff9cd.jpeg?region=0%2C0%2C1500%2C2255",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Disney+"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Lançada no Disney+ na América Latina em 23/07/2025 (Hulu nos EUA).",
+        "fontes": [
+          "https://www.revistabula.com/178707-washington-black-giller-sterling-brown-disney/",
+          "https://imprensa.disney.com.br/imagens/washington-black"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DN3aOBG3Ik8/",
+          "username": "emilebrito"
+        }
+      ],
+      "evidencia": "A série “Washington Black” (da Disney+)"
+    },
+    {
+      "id": "aguas-profundas",
+      "titulo_pt": "Águas Profundas",
+      "titulo_original": "Deep Water",
+      "tipo": "filme",
+      "ano": 2022,
+      "duracao": "115 min",
+      "generos": [
+        "Suspense",
+        "Drama",
+        "Mistério"
+      ],
+      "sinopse": "Vic e Melinda mantêm um casamento aberto para adiar o divórcio, mas o ciúme e os jogos psicológicos entre os dois saem do controle. Quando amantes dela começam a aparecer mortos, Vic vira o principal suspeito e a relação entra em águas cada vez mais turvas.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/22/02/15/10/04/5157285.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "aluguel_compra": [],
+        "assinatura": [
+          "Prime Video",
+          "Telecine"
+        ],
+        "checado_em": "2026-12-26",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-276098/vod/",
+          "https://www.adorocinema.com/filmes/filme-276098/"
+        ],
+        "gratis": [],
+        "observacao": "AdoroCinema lista Prime Video e Telecine por assinatura no Brasil."
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/DYyNWyBRGZ8/",
+          "username": "antonioemprendedor.on"
+        }
+      ],
+      "evidencia": "narrative: footage from the 2022 thriller \"Deep Water\""
+    },
+    {
+      "id": "o-pai-o",
+      "titulo_pt": "Ó Paí, Ó",
+      "titulo_original": "Ó Paí, Ó",
+      "tipo": "filme",
+      "ano": 2007,
+      "duracao": "96 min",
+      "generos": [
+        "Comédia",
+        "Musical",
+        "Drama"
+      ],
+      "sinopse": "Num cortiço do Pelourinho, em Salvador, os moradores vivem o último dia de Carnaval entre música, sonhos e apertos — até a síndica Dona Joana cortar a água do prédio para acabar com a festa. Roque, aspirante a cantor, e os vizinhos precisam se virar juntos, com muito humor e crítica social.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Globoplay",
+          "Prime Video",
+          "Telecine (canal adicional)"
+        ],
+        "aluguel_compra": [],
+        "gratis": [
+          "YouTube (canal oficial da Europa Filmes)"
+        ],
+        "observacao": "Disponibilidade verificada por fonte brasileira em 25/12/2026.",
+        "fontes": [
+          "https://www.cinedende.com.br/critica/o-pai-o-2007-revisitando-classicos"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "fontes_reels": [
+        {
+          "url": "https://www.instagram.com/reel/C8ffhqgvzao/",
+          "username": "tarot_jatahy"
+        }
+      ],
+      "evidencia": "transcript/on_screen na lista '13 filmes': 'Ó pai, ó'"
+    }
+  ],
+  "recomendacoes": [
+    {
+      "id": "medida-provisoria",
+      "titulo_pt": "Medida Provisória",
+      "titulo_original": "Medida Provisória",
+      "tipo": "filme",
+      "ano": 2022,
+      "duracao": "103 min",
+      "generos": [
+        "Drama",
+        "Ficção científica"
+      ],
+      "sinopse": "Num Brasil de futuro próximo, uma lei passa a obrigar pessoas negras a deixar o país rumo à África, sob o pretexto de reparação histórica. Um casal e o primo jornalista que mora com eles tentam resistir à perseguição enquanto veem a própria vida desmoronar.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/21/09/16/22/27/5796876.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Globoplay",
+          "Telecine"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Streaming por assinatura confirmado no AdoroCinema na checagem; plataformas nomeadas pelo Festival do Rio.",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-273189/",
+          "https://www.festivaldorio.com.br/br/noticias/premiere-brasil-saiba-onde-assistir-a-todos-os-filmes-premiados-no-festival-do-rio-que-estao-disponiveis-no-streaming"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou vários filmes brasileiros sobre cultura e resistência negra, como Besouro e Quilombo."
+    },
+    {
+      "id": "marte-um",
+      "titulo_pt": "Marte Um",
+      "titulo_original": "Marte Um",
+      "tipo": "filme",
+      "ano": 2022,
+      "duracao": "113 min",
+      "generos": [
+        "Drama",
+        "Família"
+      ],
+      "sinopse": "Na periferia de uma grande cidade mineira, uma família negra tenta manter os sonhos vivos em tempos difíceis. O pai aposta no futebol do filho caçula, mas o menino guarda outro desejo: estudar astrofísica e um dia chegar a Marte.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/22/08/04/19/25/2946887.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Globoplay",
+          "Telecine"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura no Brasil, conforme página de streaming do AdoroCinema consultada na checagem.",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-299472/vod/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou dramas de família emocionantes e cinema brasileiro com protagonismo negro."
+    },
+    {
+      "id": "o-pai-o-2",
+      "titulo_pt": "Ó Paí, Ó 2",
+      "titulo_original": "Ó Paí, Ó 2",
+      "tipo": "filme",
+      "ano": 2023,
+      "duracao": "89 min",
+      "generos": [
+        "Comédia",
+        "Drama"
+      ],
+      "sinopse": "Anos depois, o cortiço do Pelourinho volta a ferver de música, fofoca e confusão às vésperas da festa de Iemanjá. Roque tenta emplacar como cantor enquanto Dona Joana e os vizinhos lidam com luto, dívidas e novas gerações.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/23/08/31/20/50/1647208.png",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Telecine"
+        ],
+        "aluguel_compra": [
+          "Prime Video"
+        ],
+        "gratis": [],
+        "observacao": "Telecine citado em seleção do catálogo em 2026; aluguel no Prime Video a partir de R$ 6,90 no AdoroCinema na checagem.",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-311751/",
+          "http://www.tudosobrefilme.com.br/2026/03/telecine-celebra-o-dia-das-mulheres-com.html"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque Ó Paí, Ó estava na sua lista de filmes para quem é do axé, e esta é a continuação no Pelourinho."
+    },
+    {
+      "id": "a-mulher-rei",
+      "titulo_pt": "A Mulher Rei",
+      "titulo_original": "The Woman King",
+      "tipo": "filme",
+      "ano": 2022,
+      "duracao": "135 min",
+      "generos": [
+        "Ação",
+        "Drama",
+        "Histórico"
+      ],
+      "sinopse": "No Reino do Daomé do século XIX, a general Nanisca comanda as Agojie, guerreiras que protegem o reino de invasores e do tráfico de pessoas. Ao treinar uma nova recruta, ela também precisa enfrentar feridas do próprio passado.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/pictures/22/09/19/20/28/5720375.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [],
+        "aluguel_compra": [
+          "Prime Video"
+        ],
+        "gratis": [],
+        "observacao": "Sem assinatura verificada no Brasil na checagem; o AdoroCinema mostrava aluguel no Prime Video a partir de R$ 11,90.",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-263074/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou histórias de ancestralidade africana e protagonismo negro, como Quilombo e Besouro."
+    },
+    {
+      "id": "o-auto-da-compadecida-2",
+      "titulo_pt": "O Auto da Compadecida 2",
+      "titulo_original": "O Auto da Compadecida 2",
+      "tipo": "filme",
+      "ano": 2024,
+      "duracao": "114 min",
+      "generos": [
+        "Comédia",
+        "Drama",
+        "Fantasia"
+      ],
+      "sinopse": "João Grilo reaparece em Taperoá depois de vinte anos e vira celebridade por causa da fama de ter ressuscitado. Chicó continua contando causos, e os políticos da cidade tentam usar o amigo como cabo eleitoral, no meio de mais um trambique.",
+      "poster_url": "https://br.web.img3.acsta.net/c_310_420/img/e8/f2/e8f24b869f741946d906755319d1b213.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Prime Video"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Assinatura no Prime Video no Brasil, conforme AdoroCinema na checagem.",
+        "fontes": [
+          "https://www.adorocinema.com/filmes/filme-314577/",
+          "https://pt.wikipedia.org/wiki/O_Auto_da_Compadecida_2"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou filmes brasileiros em que fé e cultura popular se misturam, como O Pagador de Promessas."
+    },
+    {
+      "id": "nosso-lar-2-os-mensageiros",
+      "titulo_pt": "Nosso Lar 2: Os Mensageiros",
+      "titulo_original": "Nosso Lar 2: Os Mensageiros",
+      "tipo": "filme",
+      "ano": 2024,
+      "duracao": "110 min",
+      "generos": [
+        "Drama",
+        "Fantasia"
+      ],
+      "sinopse": "André Luiz se junta a um grupo de espíritos mensageiros que desce à Terra para amparar três pessoas ligadas por uma mesma missão. Entre escolhas, culpas e recomeços, cada um deles precisa decidir se muda de rumo a tempo.",
+      "poster_url": "https://image.tmdb.org/t/p/w342/6cP2MENe3zOj77ndC5TvoLq8MtU.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Disney+"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura no Disney+ no Brasil, com disponibilidade atualizada em 23/12/2026 na fonte consultada.",
+        "fontes": [
+          "https://cinapp.com.br/en/filmes/nosso-lar-2-os-mensageiros-2024/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou Divaldo – O Mensageiro da Paz e outros filmes brasileiros de fé e espiritualidade."
+    },
+    {
+      "id": "ainda-estou-aqui",
+      "titulo_pt": "Ainda Estou Aqui",
+      "titulo_original": "Ainda Estou Aqui",
+      "tipo": "filme",
+      "ano": 2024,
+      "duracao": "135 min",
+      "generos": [
+        "Drama",
+        "Histórico",
+        "Biografia"
+      ],
+      "sinopse": "No Rio dos anos 1970, a rotina alegre da família Paiva é quebrada quando Rubens é levado por militares e desaparece. Eunice, com cinco filhos para criar, transforma o luto em uma busca longa e corajosa por verdade e justiça.",
+      "poster_url": "https://image.tmdb.org/t/p/w342/zNAw7jK8bwCK56rIW676pdgkwhd.jpg",
+      "poster_pt": true,
+      "streaming_br": {
+        "assinatura": [
+          "Netflix",
+          "Globoplay"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura na Netflix e no Globoplay no Brasil, com disponibilidade atualizada em 22/12/2026 na fonte consultada.",
+        "fontes": [
+          "https://cinapp.com.br/en/filmes/ainda-estou-aqui-2024/",
+          "https://popcinenow.com/melhores-filmes-para-chorar/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou dramas familiares brasileiros e emocionantes, centrados em mães e memória."
+    },
+    {
+      "id": "rainha-charlotte-uma-historia-bridgerton",
+      "titulo_pt": "Rainha Charlotte: Uma História Bridgerton",
+      "titulo_original": "Queen Charlotte: A Bridgerton Story",
+      "tipo": "serie",
+      "ano": 2023,
+      "duracao": "1 temporada · 6 episódios · ~65 min/ep",
+      "generos": [
+        "Romance",
+        "Drama de época"
+      ],
+      "sinopse": "A jovem Charlotte chega a Londres para um casamento arranjado com o rei George e descobre que a corte esconde segredos, inclusive sobre o próprio marido. Décadas depois, já rainha, ela pressiona os filhos a garantir um herdeiro enquanto revisita esse amor.",
+      "poster_url": "https://image.tmdb.org/t/p/w300_and_h450_face/kFSaVIlBRycGNfrLzJZX7dgSQ1o.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Netflix"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Minissérie da Netflix, disponível por assinatura no Brasil.",
+        "fontes": [
+          "https://www.themoviedb.org/tv/196454-queen-charlotte-a-bridgerton-story",
+          "https://juntaplay.com.br/blog?post=minisseries-netflix-maratonar-ferias-duracao"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou Bridgerton e séries de época com protagonismo negro e diversidade."
+    },
+    {
+      "id": "pousando-no-amor",
+      "titulo_pt": "Pousando no Amor",
+      "titulo_original": "사랑의 불시착",
+      "tipo": "serie",
+      "ano": 2019,
+      "duracao": "1 temporada · 16 episódios · ~85 min/ep",
+      "generos": [
+        "Romance",
+        "Comédia dramática"
+      ],
+      "sinopse": "Um vendaval derruba o parapente de uma herdeira sul-coreana do outro lado da fronteira, na Coreia do Norte. Um oficial do exército decide escondê-la, e a convivência forçada vira um romance impossível entre dois mundos.",
+      "poster_url": "https://hwaitingdorameiras.com.br/wp-content/uploads/hd-materias/doramas-pra-quem-gostou-de-rainha-das-lagrimas/01-pousando-no-amor.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Netflix"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura na Netflix no Brasil, com dublagem e legendas em português.",
+        "fontes": [
+          "https://vaiumdorama.com.br/2026/12/24/pousando-no-amor-onde-assistir/",
+          "https://hwaitingdorameiras.com.br/doramas-pra-quem-gostou-de-rainha-das-lagrimas/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou um dorama coreano de romance, Um Amor no Paraíso, e vários romances de relacionamento."
+    },
+    {
+      "id": "uma-advogada-extraordinaria",
+      "titulo_pt": "Uma Advogada Extraordinária",
+      "titulo_original": "이상한 변호사 우영우",
+      "tipo": "serie",
+      "ano": 2022,
+      "duracao": "1 temporada · 16 episódios · ~70 min/ep",
+      "generos": [
+        "Drama jurídico",
+        "Comédia",
+        "Romance"
+      ],
+      "sinopse": "Woo Young-woo, advogada autista de memória prodigiosa e paixão por baleias, começa a trabalhar num grande escritório de Seul. A cada caso, ela encontra soluções inesperadas enquanto aprende a lidar com colegas, preconceitos e o primeiro amor.",
+      "poster_url": "https://image.tmdb.org/t/p/w342/zuNOQVI4rEaqwknrfQUVKtlKE2C.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Netflix"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura na Netflix no Brasil, com disponibilidade atualizada em 24/12/2026 na fonte consultada.",
+        "fontes": [
+          "https://cinapp.com.br/en/series/extraordinary-attorney-woo-2022/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou histórias de inclusão e autismo, como os curtas da Pixar e As Mães dos Pinguins."
+    },
+    {
+      "id": "viva-a-vida-e-uma-festa",
+      "titulo_pt": "Viva: A Vida é uma Festa",
+      "titulo_original": "Coco",
+      "tipo": "filme",
+      "ano": 2017,
+      "duracao": "105 min",
+      "generos": [
+        "Animação",
+        "Família",
+        "Fantasia",
+        "Musical"
+      ],
+      "sinopse": "Miguel sonha em ser músico, mas sua família proíbe qualquer canção há gerações por causa de uma antiga mágoa. No Dia dos Mortos, ele atravessa para a Terra dos Mortos e descobre a verdade sobre seus antepassados.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Disney+"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura no Disney+ no Brasil, conforme levantamento com JustWatch Brasil de novembro/dezembro de 2026.",
+        "fontes": [
+          "https://maratonapop.com/pt-br/articles/12-animacoes-para-ver-em-familia-nas-ferias-e-onde-assistir",
+          "https://popcinenow.com/melhores-filmes-pixar/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou animações de família e histórias sobre ancestralidade e memória dos que partiram."
+    },
+    {
+      "id": "soul",
+      "titulo_pt": "Soul",
+      "titulo_original": "Soul",
+      "tipo": "filme",
+      "ano": 2020,
+      "duracao": "100 min",
+      "generos": [
+        "Animação",
+        "Fantasia",
+        "Comédia dramática",
+        "Família"
+      ],
+      "sinopse": "Joe Gardner, professor de música e pianista de jazz, sofre um acidente justo quando surge a chance da sua vida. Com a alma separada do corpo, ele tenta voltar à Terra ao lado de uma alma novata que não vê graça em viver.",
+      "poster_url": "",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Disney+"
+        ],
+        "aluguel_compra": [],
+        "gratis": [],
+        "observacao": "Por assinatura no Disney+ no Brasil, conforme levantamento com JustWatch Brasil de novembro/dezembro de 2026.",
+        "fontes": [
+          "https://maratonapop.com/pt-br/articles/12-animacoes-para-ver-em-familia-nas-ferias-e-onde-assistir",
+          "https://popcinenow.com/melhores-filmes-pixar/"
+        ],
+        "checado_em": "2026-12-26"
+      },
+      "por_que": "Porque você salvou curtas da Pixar/Disney e animações de família com protagonista negro e música."
+    }
+  ],
+  "duvidosos": [
+    {
+      "url": "https://www.instagram.com/reel/ChIHiqMsYcB/",
+      "username": "bombadosartistas",
+      "motivo": "Sem narrative/transcript; legenda vaga ('Anotando tudo!'), não dá para saber se é cena de filme/série.",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/CPKNSZLH97l/",
+      "username": "casalperfeyto",
+      "motivo": "Sem narrative/transcript; legenda vaga ('Marca seu @'), não dá para saber se é cena de filme/série.",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/CplRC55t932/",
+      "username": "casatoficial",
+      "motivo": "Nenhum texto disponível (legenda, narrative, on_screen e transcript vazios).",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/C2wadF3ihsx/",
+      "username": "d.sandra_like",
+      "motivo": "Sem legenda, narrative, on_screen ou transcript; não há evidência para identificar o conteúdo.",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/Cl10S1njNs4/",
+      "username": "diegoairaoficial",
+      "motivo": "Sem legenda, narrative, on_screen ou transcript; não há evidência para identificar o conteúdo.",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dd1nXSChEfi/",
+      "username": "frames.secretos",
+      "motivo": "Cena dramática (personagens Alice e Félix) sem título da obra identificado nos textos.",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/C_f2UiEurv6/",
+      "username": "mariatissu",
+      "motivo": "Sem legenda, narrative, on_screen ou transcript para identificar o conteúdo.",
+      "candidatos_nao_confirmados": []
+    },
+    {
+      "url": "https://www.instagram.com/reel/CsSVGDMN5Lw/",
+      "username": "osunkeyeoficial",
+      "motivo": "Título citado no Reel ('Para mim, Òsun') não foi confirmado como filme/série identificável nas buscas de 26/12/2026. Não foi possível verificar nas buscas web uma obra identificável com esse título nem dados confiáveis de ano, duração ou formato; os resultados encontrados tratavam de outras obras e temas ligados a Òsun. A única evidência é a legenda do Reel, que cita trailer oficial e disponibilidade no YouTube.",
+      "candidatos_nao_confirmados": [
+        "Para mim, Òsun"
+      ]
+    }
+  ],
+  "perfil_de_gosto": {
+    "resumo": "Cinema brasileiro e cultura afro-brasileira/de matriz africana (uma lista inteira de 13 filmes 'para quem é do axé'), romance e drama de relacionamento (inclusive dorama), séries de época com protagonismo negro e diversidade, histórias de inclusão e família (curtas Pixar/Disney) e animação/família.",
+    "generos_predominantes": [
+      "Drama",
+      "Comédia",
+      "Romance",
+      "Família",
+      "Histórico"
+    ],
+    "temas": [
+      "cultura afro-brasileira e fé",
+      "romance e relacionamentos",
+      "inclusão e deficiência",
+      "família e ancestralidade",
+      "protagonismo negro",
+      "cinema brasileiro clássico e contemporâneo"
+    ]
+  },
+  "episodios_novos": [],
+  "notificacoes": {
+    "episodios_novos_no_celular": true,
+    "horario_padrao": "10:00",
+    "observacao": "Aviso na data oficial de lançamento do episódio; entrada na UNITV pode variar."
+  }
+}
