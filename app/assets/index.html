@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Locadora</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#17100d;color:#fff7ea;padding-bottom:76px}
+.top{background:linear-gradient(180deg,#5c1616,#3d0f12);padding:14px 16px 12px;text-align:center;position:sticky;top:0;z-index:20}
+.lights{letter-spacing:6px;color:#ffd76a;font-size:11px;text-shadow:0 0 8px #ffb300}
+.logo{font-size:34px;font-weight:900;letter-spacing:2px;color:#ffe9b0;text-shadow:0 0 14px rgba(255,170,0,.85),0 2px 0 #7a2b00;line-height:1.05}
+.tag{font-size:12px;color:#ffd9c2;margin-top:3px}
+.gear{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,215,106,.5);color:#ffd76a;font-size:22px}
+.body{padding:14px}
+.search{width:100%;background:#2a1c14;border:1px solid #57371f;border-radius:999px;padding:12px 16px;color:#fff7ea;font-size:15px;outline:none}
+.search::placeholder{color:#cdb59d}
+.shelf{margin-top:18px}.shelf h3{margin:0 0 9px;font-size:16px;color:#ffd76a}
+.row{display:flex;gap:11px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 112px;background:none;border:0;padding:0;text-align:left;color:inherit}
+.poster{height:162px;border-radius:10px;display:flex;align-items:flex-end;padding:9px;font-weight:900;font-size:15px;line-height:1.15;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75);border:2px solid rgba(255,215,106,.35);position:relative;overflow:hidden;background-size:cover;background-position:center}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.seen{position:absolute;top:7px;left:7px;background:#ffb300;color:#3a1c00;font-size:10px;font-weight:900;border-radius:999px;padding:3px 8px;z-index:2;text-shadow:none}
+.newb{position:absolute;top:7px;right:7px;background:#c62828;color:#fff;font-size:10px;font-weight:900;border-radius:999px;padding:3px 8px;z-index:2}
+.meta{font-size:11.5px;color:#cdb59d;margin-top:5px;line-height:1.35}
+.meta b{color:#fff7ea;font-size:12.5px;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.grid .card{flex:none}
+.grid .poster{height:150px}
+.chip{display:inline-block;background:#2a1c14;border:1px solid #8a5a2b;color:#ffd76a;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:2px 3px 2px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;border-top:1px solid #57371f;background:#211510;z-index:30}
+.nav button{flex:1;background:none;border:0;color:#cdb59d;padding:12px 2px 16px;font-size:13px;font-weight:700}
+.nav button.on{color:#ffd76a}
+.hidden{display:none!important}
+.detail .big{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:16px;font-size:27px;font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85);position:relative;overflow:hidden;background-size:cover;background-position:center;border:2px solid rgba(255,215,106,.35)}
+.detail .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detail .big span{position:relative;z-index:2}
+.detail p,.txt{font-size:14.5px;line-height:1.6;color:#f3e4cf}
+.back{background:none;border:0;color:#ffd76a;font-weight:800;padding:4px 0 12px;font-size:15px}
+.btn{display:block;width:100%;background:#ffb300;color:#3a1c00;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:15px;margin-top:12px}
+.btn2{background:#2a1c14;color:#ffd76a;border:1px solid #8a5a2b}
+.btn.on{background:#2e7d32;color:#fff;border:1px solid #2e7d32}
+.setrow{display:flex;justify-content:space-between;align-items:center;background:#241811;border:1px solid #57371f;border-radius:12px;padding:14px;margin-top:10px;font-size:15px;width:100%;color:#fff7ea;text-align:left}
+.setrow small{display:block;color:#a98f73;font-size:12px;margin-top:3px;line-height:1.4}
+.why{background:#241811;border-left:3px solid #ffb300;border-radius:8px;padding:9px 11px;font-size:13px;color:#f3e4cf;margin-top:6px;line-height:1.5}
+.doubt{background:#241811;border:1px dashed #8a5a2b;border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px;color:#f3e4cf;line-height:1.55}
+.rec{margin-top:16px}
+.rec .poster{height:190px}
+.switch{width:52px;height:30px;border-radius:999px;background:#57371f;position:relative;flex:0 0 52px}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#cdb59d;transition:.2s}
+.switch.on{background:#ffb300}.switch.on::after{left:25px;background:#3a1c00}
+.status{font-size:12.5px;color:#a98f73;text-align:center;margin-top:14px;line-height:1.5}
+h3.sec{color:#ffd76a;margin:4px 0 6px;font-size:19px}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="gear" onclick="show('config')" aria-label="Configurações">⚙️</button>
+  <div class="lights">● ● ● ● ● ● ● ●</div>
+  <div class="logo">LOCADORA</div>
+  <div class="tag">seus filmes e séries dos salvos 🎬🍿</div>
+</div>
+
+<div class="body">
+  <div id="scr-inicio">
+    <input class="search" id="busca" type="search" placeholder="🔎 Buscar filme ou série…" oninput="buscar(this.value)">
+    <div id="prateleiras"></div>
+    <div id="resultados" class="hidden"></div>
+    <div class="status" id="statusCatalogo"></div>
+  </div>
+
+  <div id="scr-detalhe" class="detail hidden"></div>
+
+  <div id="scr-pravoce" class="hidden">
+    <h3 class="sec">🍿 Pra você</h3>
+    <p class="txt">Recomendações pelo seu gosto nos salvos e no que você já assistiu. Fora do catálogo, pra descobrir coisa nova.</p>
+    <div id="recomendacoes"></div>
+  </div>
+
+  <div id="scr-duvidosos" class="hidden">
+    <h3 class="sec">🤔 Duvidosos</h3>
+    <p class="txt">Reels em que não deu pra confirmar o filme ou a série. Nada entra inventado — você me diz o que é e eu coloco na prateleira.</p>
+    <div id="duvidosos"></div>
+  </div>
+
+  <div id="scr-config" class="hidden">
+    <button class="back" onclick="show('inicio')">← voltar</button>
+    <h3 class="sec">⚙️ Configurações</h3>
+    <button class="setrow" onclick="atualizar()"><div>⟳ Atualizar o app<small id="updateStatus">Baixa e instala por cima, sem desinstalar e sem perder nada</small></div><b style="color:#ffd76a">›</b></button>
+    <button class="setrow" onclick="recarregarCatalogo(true)"><div>✨ Catálogo<small id="catalogoInfo">Renova toda semana com seus salvos novos</small></div><b style="color:#ffd76a">›</b></button>
+    <div class="setrow"><div>🔔 Avisos de episódios novos<small>Notificação no celular no dia em que sair episódio novo das séries que você acompanha</small></div><div class="switch" id="swNotif" onclick="toggleNotif()"></div></div>
+    <button class="setrow" onclick="verAssistidos()"><div>✓ Já assisti<small id="assistidosInfo">Seus títulos marcados</small></div><b style="color:#ffd76a">›</b></button>
+    <div class="setrow"><div>ℹ️ Sobre<small id="sobreInfo">Locadora</small></div></div>
+    <p class="txt">O catálogo novo da semana aparece sozinho aqui dentro, sem reinstalar nada. O Atualizar é só pra quando sair versão nova do app — o Android pede um toque em “Instalar” pra confirmar, e seus “já assisti” continuam guardados.</p>
+  </div>
+
+  <div id="scr-assistidos" class="hidden">
+    <button class="back" onclick="show('config')">← voltar</button>
+    <h3 class="sec">✓ Já assisti</h3>
+    <div id="listaAssistidos"></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button id="nav-inicio" class="on" onclick="show('inicio')">🏠 Início</button>
+  <button id="nav-pravoce" onclick="show('pravoce')">🍿 Pra você</button>
+  <button id="nav-duvidosos" onclick="show('duvidosos')">🤔 Duvidosos</button>
+</div>
+
+<script>
+var CATALOGO_URL='https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/catalogo.json';
+var catalogo=null, telaAtual='inicio', detalheOrigem='inicio';
+var N=window.LocadoraNative||null;
+
+function norm(s){return (s||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function esc(s){return (s||'').toString().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function grad(titulo){var h=0;for(var i=0;i<titulo.length;i++)h=(h*31+titulo.charCodeAt(i))%360;
+  return 'linear-gradient(160deg,hsl('+h+',55%,26%),hsl('+((h+50)%360)+',60%,10%))';}
+
+/* ---------- já assisti (persistente, sobrevive à atualização) ---------- */
+function assistidos(){
+  try{var raw=N?N.getAssistidos():(localStorage.getItem('assistidos')||'');
+    if(raw) return JSON.parse(raw);}catch(e){}
+  try{var semente=JSON.parse(N?N.assistidosSemente():'{"titulos":[]}');
+    var lista=(semente.titulos||[]).map(norm); salvarAssistidos(lista); return lista;}catch(e){return [];}
+}
+function salvarAssistidos(lista){
+  var json=JSON.stringify(lista);
+  if(N) N.setAssistidos(json); else localStorage.setItem('assistidos',json);
+}
+function jaAssisti(titulo){return assistidos().indexOf(norm(titulo))>=0;}
+function toggleAssistido(titulo){
+  var lista=assistidos(), k=norm(titulo), i=lista.indexOf(k);
+  if(i>=0) lista.splice(i,1); else lista.push(k);
+  salvarAssistidos(lista); renderTudo();
+  if(telaAtual==='detalhe') abrirDetalhe(atualId, atualEhRec, true);
+}
+
+/* ---------- catálogo: GitHub -> cache local -> embutido ---------- */
+function aplicarCatalogo(cat, origem){
+  catalogo=cat;
+  try{localStorage.setItem('catalogoCache',JSON.stringify(cat));}catch(e){}
+  var eps=(cat.episodios_novos||[]).map(function(e){
+    return {titulo:e.titulo||'',episodio:e.episodio||'',data:e.data||e.data_lancamento||''};});
+  if(N&&N.agendarEpisodios) N.agendarEpisodios(JSON.stringify(eps));
+  renderTudo();
+  var info='Catálogo de '+(cat.gerado_em||'—')+' • '+((cat.titulos||[]).length)+' títulos dos seus salvos';
+  document.getElementById('statusCatalogo').textContent=info+(origem==='cache'?' (sem internet agora, mostrando o último guardado)':'');
+  document.getElementById('catalogoInfo').textContent=info+'. Toque pra recarregar agora.';
+}
+function recarregarCatalogo(manual){
+  fetch(CATALOGO_URL+'?t='+Date.now()).then(function(r){
+    if(!r.ok) throw new Error(r.status); return r.json();
+  }).then(function(cat){ aplicarCatalogo(cat,'rede');
+    if(manual&&N) N.toast('Catálogo atualizado ✨');
+  }).catch(function(){
+    if(!catalogo){
+      try{var cache=localStorage.getItem('catalogoCache');
+        if(cache){aplicarCatalogo(JSON.parse(cache),'cache');return;}}catch(e){}
+      try{aplicarCatalogo(JSON.parse(N.catalogoEmbutido()),'embutido');}catch(e){}
+    }
+    if(manual&&N) N.toast('Sem internet agora — mantive o catálogo guardado.');
+  });
+}
+
+/* ---------- renderização ---------- */
+function posterHTML(t, extra){
+  var visto=jaAssisti(t.titulo_pt)?'<span class="seen">✓ já assisti</span>':'';
+  if(t.poster_url) return '<div class="poster" style="background:'+grad(t.titulo_pt)+'">'+visto+(extra||'')
+    +'<img src="'+esc(t.poster_url)+'" alt="" loading="lazy" onerror="this.remove()"></div>';
+  return '<div class="poster" style="background:'+grad(t.titulo_pt)+'">'+visto+(extra||'')
+    +'<span>'+esc(t.titulo_pt)+'</span></div>';
+}
+function cardHTML(t, ehRec){
+  return '<button class="card" onclick="abrirDetalhe(\''+t.id+'\','+(ehRec?'true':'false')+')">'
+    +posterHTML(t)
+    +'<div class="meta"><b>'+esc(t.titulo_pt)+'</b>'+esc(t.ano||'')+' • '
+    +(t.tipo==='serie'?'série':'filme')+(t.duracao?' • '+esc(t.duracao):'')+'</div></button>';
+}
+function prateleira(titulo, itens){
+  if(!itens.length) return '';
+  return '<div class="shelf"><h3>'+titulo+'</h3><div class="row">'
+    +itens.map(function(t){return cardHTML(t,false);}).join('')+'</div></div>';
+}
+function renderTudo(){
+  if(!catalogo) return;
+  var titulos=catalogo.titulos||[];
+  var html='';
+  var eps=catalogo.episodios_novos||[];
+  if(eps.length){
+    var itens=eps.map(function(e){
+      var t=titulos.filter(function(x){return norm(x.titulo_pt)===norm(e.titulo);})[0]
+        ||{id:'ep-'+norm(e.titulo),titulo_pt:e.titulo,tipo:'serie',ano:'',duracao:e.episodio||'',poster_url:''};
+      return t;});
+    html+=prateleira('🔔 Episódios novos', itens);
+  }
+  html+=prateleira('✨ Novidades da semana', titulos.slice(0,12));
+  html+=prateleira('🎬 Filmes dos seus salvos', titulos.filter(function(t){return t.tipo==='filme';}));
+  html+=prateleira('📺 Séries dos seus salvos', titulos.filter(function(t){return t.tipo==='serie';}));
+  ['Drama','Comédia','Romance','Família','Fantasia','Animação','Histórico','Biografia'].forEach(function(g){
+    var itens=titulos.filter(function(t){return (t.generos||[]).indexOf(g)>=0;});
+    if(itens.length>=2) html+=prateleira('🎞️ '+g, itens);
+  });
+  document.getElementById('prateleiras').innerHTML=html;
+
+  document.getElementById('recomendacoes').innerHTML=(catalogo.recomendacoes||[]).map(function(t){
+    return '<div class="rec"><button class="card" style="flex:none;width:100%" onclick="abrirDetalhe(\''+t.id+'\',true)">'
+      +posterHTML(t)+'</button><div class="meta"><b>'+esc(t.titulo_pt)+'</b>'
+      +esc(t.ano||'')+' • '+(t.tipo==='serie'?'série':'filme')+'</div>'
+      +(t.por_que?'<div class="why">'+esc(t.por_que)+'</div>':'')+'</div>';
+  }).join('')||'<p class="txt">Sem recomendações no momento.</p>';
+
+  document.getElementById('duvidosos').innerHTML=(catalogo.duvidosos||[]).map(function(d){
+    return '<div class="doubt"><b>@'+esc(d.username||'')+'</b><br>'+esc(d.motivo||'')
+      +'<br><span class="chip" onclick="abrirUrl(\''+esc(d.url||'')+'\')">▶ Abrir Reel</span></div>';
+  }).join('')||'<p class="txt">Nenhum duvidoso — tudo identificado 🎉</p>';
+
+  document.getElementById('assistidosInfo').textContent=assistidos().length+' título(s) marcado(s)';
+}
+function buscar(q){
+  var res=document.getElementById('resultados'), prat=document.getElementById('prateleiras');
+  q=norm(q.trim());
+  if(!q){res.classList.add('hidden');prat.classList.remove('hidden');return;}
+  var todos=(catalogo.titulos||[]).concat(catalogo.recomendacoes||[]);
+  var achados=todos.filter(function(t){
+    return norm(t.titulo_pt).indexOf(q)>=0||norm(t.titulo_original).indexOf(q)>=0
+      ||(t.generos||[]).some(function(g){return norm(g).indexOf(q)>=0;});});
+  prat.classList.add('hidden');res.classList.remove('hidden');
+  res.innerHTML=achados.length
+    ? '<div class="grid">'+achados.map(function(t){
+        return cardHTML(t,(catalogo.recomendacoes||[]).indexOf(t)>=0);}).join('')+'</div>'
+    : '<p class="txt">Não achei “'+esc(q)+'” nas prateleiras. Tenta outro título ou gênero.</p>';
+}
+
+/* ---------- ficha ---------- */
+var atualId=null, atualEhRec=false;
+function ondeAssistir(t){
+  var s=t.streaming_br||{};
+  var partes=[];
+  if((s.assinatura||[]).length) partes.push('<b>Assinatura:</b><br>'+s.assinatura.map(function(p){return '<span class="chip">'+esc(p)+'</span>';}).join(''));
+  if((s.gratis||[]).length) partes.push('<b>Grátis:</b><br>'+s.gratis.map(function(p){return '<span class="chip">'+esc(p)+'</span>';}).join(''));
+  if((s.aluguel_compra||[]).length) partes.push('<b>Alugar/comprar:</b><br>'+s.aluguel_compra.map(function(p){return '<span class="chip">'+esc(p)+'</span>';}).join(''));
+  if(!partes.length) return '<p><b>Onde assistir no Brasil:</b><br>Não está em streaming no Brasil no momento (checado em '+esc(s.checado_em||catalogo.gerado_em||'')+'). Vale procurar na UNITV.</p>';
+  return '<p><b>Onde assistir no Brasil</b>'+(s.checado_em?' <small>(checado em '+esc(s.checado_em)+')</small>':'')+':<br>'+partes.join('<br>')+'</p>';
+}
+function abrirDetalhe(id, ehRec, manter){
+  var lista=ehRec?(catalogo.recomendacoes||[]):(catalogo.titulos||[]);
+  var t=lista.filter(function(x){return x.id===id;})[0];
+  if(!t) return;
+  if(!manter) detalheOrigem=telaAtual;
+  atualId=id; atualEhRec=ehRec;
+  var visto=jaAssisti(t.titulo_pt);
+  var reels=(t.fontes_reels||[]).map(function(r){
+    return '<button class="btn btn2" onclick="abrirUrl(\''+esc(r.url)+'\')">▶ Abrir o Reel que você salvou'+(r.username?' (@'+esc(r.username)+')':'')+'</button>';
+  }).join('');
+  var big=t.poster_url
+    ? '<div class="big" style="background:'+grad(t.titulo_pt)+'"><img src="'+esc(t.poster_url)+'" alt="" onerror="this.remove()"><span>'+esc(t.titulo_pt)+'</span></div>'
+    : '<div class="big" style="background:'+grad(t.titulo_pt)+'"><span>'+esc(t.titulo_pt)+'</span></div>';
+  document.getElementById('scr-detalhe').innerHTML=
+    '<button class="back" onclick="show(detalheOrigem)">← voltar pra prateleira</button>'
+    +big
+    +'<p><b>'+(t.tipo==='serie'?'Série':'Filme')+(t.ano?' • '+esc(t.ano):'')+(t.duracao?' • '+esc(t.duracao):'')
+    +((t.generos||[]).length?' • '+esc(t.generos.join(', ')):'')+'</b>'
+    +(t.titulo_original&&norm(t.titulo_original)!==norm(t.titulo_pt)?'<br><small>Título original: '+esc(t.titulo_original)+'</small>':'')+'</p>'
+    +(t.sinopse?'<p>'+esc(t.sinopse)+'</p>':'')
+    +ondeAssistir(t)
+    +'<button class="btn" onclick="procurarUnitv(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\')">▶ Procurar na UNITV</button>'
+    +reels
+    +'<button class="btn '+(visto?'on':'btn2')+'" onclick="toggleAssistido(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\')">'
+    +(visto?'✓ Já assisti (toque pra desmarcar)':'✓ Já assisti')+'</button>';
+  show('detalhe');
+}
+
+/* ---------- navegação / ações ---------- */
+function show(nome){
+  telaAtual=nome;
+  ['inicio','detalhe','pravoce','duvidosos','config','assistidos'].forEach(function(s){
+    document.getElementById('scr-'+s).classList.toggle('hidden',s!==nome);
+    var nav=document.getElementById('nav-'+s);
+    if(nav) nav.classList.toggle('on',s===nome||((nome==='detalhe'||nome==='config'||nome==='assistidos')&&s==='inicio'));
+  });
+  window.scrollTo(0,0);
+}
+window.handleBack=function(){
+  if(telaAtual==='detalhe'){show(detalheOrigem);return true;}
+  if(telaAtual==='assistidos'){show('config');return true;}
+  if(telaAtual!=='inicio'){show('inicio');return true;}
+  return false;
+};
+function abrirUrl(url){ if(N) N.abrirUrl(url); else window.open(url,'_blank'); }
+function procurarUnitv(titulo){ if(N) N.procurarNaUnitv(titulo);
+  else window.open('https://www.google.com/search?q='+encodeURIComponent(titulo+' UNITV'),'_blank'); }
+function atualizar(){
+  document.getElementById('updateStatus').textContent='Verificando se tem versão nova…';
+  recarregarCatalogo(false);
+  if(N) N.verificarAtualizacao();
+}
+window.onUpdateResult=function(status,msg){
+  document.getElementById('updateStatus').textContent=msg;
+  if(N) N.toast(msg);
+};
+function toggleNotif(){
+  var ligado=!(N?N.notificacoesLigadas():true);
+  if(N) N.setNotificacoes(ligado);
+  document.getElementById('swNotif').classList.toggle('on',ligado);
+  if(N) N.toast(ligado?'Avisos de episódios novos ligados 🔔':'Avisos desligados.');
+}
+function verAssistidos(){
+  var lista=assistidos();
+  var todos=(catalogo.titulos||[]).concat(catalogo.recomendacoes||[]);
+  var nomes=lista.map(function(k){
+    var t=todos.filter(function(x){return norm(x.titulo_pt)===k;})[0];
+    return t?t.titulo_pt:k;});
+  document.getElementById('listaAssistidos').innerHTML=nomes.length
+    ? nomes.map(function(n){return '<div class="doubt" style="border-style:solid">✓ '+esc(n)+'</div>';}).join('')
+    : '<p class="txt">Nenhum título marcado ainda.</p>';
+  show('assistidos');
+}
+
+/* ---------- início ---------- */
+document.getElementById('swNotif').classList.toggle('on', N?N.notificacoesLigadas():true);
+document.getElementById('sobreInfo').textContent='Locadora • versão '+(N?N.versaoApp():'1.0.0');
+try{var cache=localStorage.getItem('catalogoCache');
+  if(cache) aplicarCatalogo(JSON.parse(cache),'cache');}catch(e){}
+if(!catalogo){ try{aplicarCatalogo(JSON.parse(N.catalogoEmbutido()),'embutido');}catch(e){} }
+recarregarCatalogo(false);
+</script>
+</body>
+</html>

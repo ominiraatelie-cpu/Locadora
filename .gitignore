@@ -1,0 +1,6 @@
+keystore/
+dist/
+build/
+tools/
+*.idsig
+app/assets/assistidos.json
