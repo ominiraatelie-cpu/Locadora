@@ -1,11 +1,11 @@
 {
   "app": "Locadora",
-  "versao": "1.3.0",
-  "codigo_versao": 5,
+  "versao": "1.3.1",
+  "codigo_versao": 6,
   "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.3.0.apk.b64",
-  "sha256": "81f1d24b09815302820d496a389ea8268d7f7342b1c085d44283ee635bbdc017",
-  "tamanho": 79558,
-  "notas": "Layout novo aprovado (fundo escuro, vinho e dourado, destaque e Continuar assistindo), resenha pessoal por título, Não quero assistir escondendo do catálogo, trailer na ficha, menu com letra maior, cartazes alinhados, já assisti fora da tela inicial e limite de episódio por temporada."
+  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.3.1.apk.b64",
+  "sha256": "804e91c1c9fc3232a9f1e74e02f8bf4ef402fed0b20ee795eed3669df5fdb272",
+  "tamanho": 83654,
+  "notas": "Correcao da sobreposicao na rolagem: cabecalho e menu fixos com fundo opaco, conteudo sem ficar por baixo e aviso curto."
 }

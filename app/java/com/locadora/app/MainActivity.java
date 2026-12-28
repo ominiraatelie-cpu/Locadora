@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     static final String VERSAO_URL =
         "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/versao.json";
     private WebView web;
+    private Toast toastAtual;
     private SharedPreferences prefs;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +52,7 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7);
         }
         web = new WebView(this);
+        web.setBackgroundColor(0xFF0D0D0F);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -150,7 +152,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void toast(final String msg) {
             runOnUiThread(new Runnable() {
                 @Override public void run() {
-                    Toast.makeText(MainActivity.this, msg, Toast.LENGTH_LONG).show();
+                    if (toastAtual != null) toastAtual.cancel();
+                    toastAtual = Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT);
+                    toastAtual.show();
                 }
             });
         }
