@@ -203,8 +203,8 @@ function jaAssisti(titulo){return assistidos().indexOf(norm(titulo))>=0;}
 function toggleAssistido(titulo){
   var lista=assistidos(), k=norm(titulo), i=lista.indexOf(k);
   if(i>=0) lista.splice(i,1); else lista.push(k);
-  salvarAssistidos(lista); renderTudo();
-  if(telaAtual==='detalhe') abrirDetalhe(atualId, atualEhRec, true);
+  salvarAssistidos(lista);
+  if(telaAtual==='detalhe') recarregarFicha(); else renderTudo();
 }
 /* estados: 'assistindo' (acompanhando) | 'acabei' (série concluída) |
    'assistido' (filme). Marca antiga sem estado = acabei/assistido. */
@@ -225,6 +225,7 @@ function estadoDe(titulo,tipo){
 }
 function recarregarFicha(){
   renderTudo();
+  if(telaAtual!=='detalhe') return;
   if(atualObjeto) abrirObjetoAtual(true);
   else if(atualId) abrirDetalhe(atualId,atualEhRec,true);
 }
@@ -344,16 +345,12 @@ function marcarProgresso(){
   var lista=assistidos();
   if(lista.indexOf(_progChave)<0){lista.push(_progChave); salvarAssistidos(lista);}
   var est=estados(); est[_progChave]='assistindo'; salvarEstados(est);
-  renderTudo();
-  if(atualObjeto&&norm(atualObjeto.titulo_pt)===_progChave) abrirObjetoAtual(true);
-  else if(atualId) abrirDetalhe(atualId,atualEhRec,true);
+  recarregarFicha();
   if(N) N.toast('Marcado: '+_progTitulo+' — último assistido T'+_progT+' E'+_progE+' 📺');
 }
 function limparProgresso(){
   var obj=progressos(); delete obj[_progChave]; salvarProgressos(obj);
-  renderTudo();
-  if(atualObjeto&&norm(atualObjeto.titulo_pt)===_progChave) abrirObjetoAtual(true);
-  else if(atualId) abrirDetalhe(atualId,atualEhRec,true);
+  recarregarFicha();
 }
 
 
@@ -362,16 +359,22 @@ function resenhas(){
   try{return JSON.parse(localStorage.getItem('resenhas')||'{}');}catch(e){return {};}
 }
 function resenhaDe(titulo){return resenhas()[norm(titulo)]||'';}
-var _resenhaTitulo='';
-function resenhaHTML(t){
-  _resenhaTitulo=t.titulo_pt;
+var _resenhaTitulo='', _resenhaObj=null;
+function resenhaInnerHTML(t){
+  _resenhaTitulo=t.titulo_pt; _resenhaObj=t;
   var texto=resenhaDe(t.titulo_pt);
-  return '<div class="resenhaBox"><b>Minha resenha</b>'
+  return '<b>Minha resenha</b>'
     +'<div><small>Suas anotações sobre este título, guardadas só neste celular.</small></div>'
     +'<textarea id="resenhaTexto" placeholder="O que você achou? Anote aqui...">'+esc(texto)+'</textarea>'
     +'<button class="btn" onclick="salvarResenha()">Salvar minha resenha</button>'
-    +(texto?'<button class="btn btn2" onclick="apagarResenha()">Apagar resenha</button>':'')
-    +'</div>';
+    +(texto?'<button class="btn btn2" onclick="apagarResenha()">Apagar resenha</button>':'');
+}
+function resenhaHTML(t){
+  return '<div class="resenhaBox" id="resenhaBox">'+resenhaInnerHTML(t)+'</div>';
+}
+function atualizarResenhaBox(){
+  var box=document.getElementById('resenhaBox');
+  if(box&&_resenhaObj) box.innerHTML=resenhaInnerHTML(_resenhaObj);
 }
 function salvarResenha(){
   var el=document.getElementById('resenhaTexto'); if(!el) return;
@@ -379,13 +382,13 @@ function salvarResenha(){
   if(texto) obj[norm(_resenhaTitulo)]=texto; else delete obj[norm(_resenhaTitulo)];
   try{localStorage.setItem('resenhas',JSON.stringify(obj));}catch(e){}
   if(N) N.toast(texto?'Resenha salva neste aparelho.':'Resenha apagada.');
-  recarregarFicha();
+  atualizarResenhaBox();
 }
 function apagarResenha(){
   var obj=resenhas(); delete obj[norm(_resenhaTitulo)];
   try{localStorage.setItem('resenhas',JSON.stringify(obj));}catch(e){}
   if(N) N.toast('Resenha apagada.');
-  recarregarFicha();
+  atualizarResenhaBox();
 }
 
 /* ---------- não quero assistir (escondidos, só neste aparelho) ---------- */
@@ -764,11 +767,13 @@ var atualObjeto=null;
 function abrirObjeto(i,origem){
   atualObjeto=(origem==='minha'?minhaLista():_internetResultados)[i];
   if(!atualObjeto) return;
+  atualId=null;
   detalheOrigem=telaAtual;
   abrirObjetoAtual(false);
 }
 function abrirObjetoAtual(manter){
   var t=atualObjeto; if(!t) return;
+  var rolagem=manter?window.scrollY:0;
   var visto=jaAssisti(t.titulo_pt), naLista=naMinhaLista(t);
   var big=t.poster_url
     ? '<div class="big" style="background:'+grad(t.titulo_pt)+'"><img src="'+esc(t.poster_url)+'" alt="" onerror="this.remove()"><span>'+esc(t.titulo_pt)+'</span></div>'
@@ -797,7 +802,8 @@ function abrirObjetoAtual(manter){
     +resenhaHTML(t)
     +botaoEsconderHTML(t)
     +(t.fonte_url?'<button class="btn btn2" onclick="abrirUrl(\''+esc(t.fonte_url)+'\')">🌐 Ver na fonte ('+esc(t.fonte)+')</button>':'');
-  show('detalhe');
+  show('detalhe',manter);
+  if(manter) window.scrollTo(0,rolagem);
   if(t.tvmaze_id&&!t._temporadas){
     Promise.all([bridgeFetch('https://api.tvmaze.com/shows/'+t.tvmaze_id+'/seasons'),
                  bridgeFetch('https://api.tvmaze.com/shows/'+t.tvmaze_id+'/episodes')])
@@ -843,11 +849,12 @@ function ondeAssistir(t){
   return '<p><b>Onde assistir no Brasil</b>'+(s.checado_em?' <small>(checado em '+esc(s.checado_em)+')</small>':'')+':<br>'+partes.join('<br>')+'</p>';
 }
 function abrirDetalhe(id, ehRec, manter){
+  var rolagem=manter?window.scrollY:0;
   var lista=ehRec?(catalogo.recomendacoes||[]):(catalogo.titulos||[]);
   var t=lista.filter(function(x){return x.id===id;})[0];
   if(!t) return;
   if(!manter) detalheOrigem=telaAtual;
-  atualId=id; atualEhRec=ehRec;
+  atualId=id; atualEhRec=ehRec; atualObjeto=null;
   var visto=jaAssisti(t.titulo_pt);
   var reels=(t.fontes_reels||[]).map(function(r){
     return '<button class="btn btn2" onclick="abrirUrl(\''+esc(r.url)+'\')">▶ Abrir o Reel que você salvou'+(r.username?' (@'+esc(r.username)+')':'')+'</button>';
@@ -870,11 +877,12 @@ function abrirDetalhe(id, ehRec, manter){
     +botoesEstadoHTML(t)
     +resenhaHTML(t)
     +botaoEsconderHTML(t);
-  show('detalhe');
+  show('detalhe',manter);
+  if(manter) window.scrollTo(0,rolagem);
 }
 
 /* ---------- navegação / ações ---------- */
-function show(nome){
+function show(nome,manterRolagem){
   telaAtual=nome;
   ['inicio','detalhe','pravoce','duvidosos','config','assistidos'].forEach(function(s){
     document.getElementById('scr-'+s).classList.toggle('hidden',s!==nome);
@@ -883,7 +891,7 @@ function show(nome){
       ||(nome==='detalhe'&&s===detalheOrigem)
       ||(nome==='config'&&s==='inicio'));
   });
-  window.scrollTo(0,0);
+  if(!manterRolagem) window.scrollTo(0,0);
 }
 window.handleBack=function(){
   if(telaAtual==='detalhe'){show(detalheOrigem);return true;}
@@ -951,7 +959,7 @@ function acharTitulo(chave){
 }
 function abrirMetaBiblioteca(chave){
   var meta=metaBiblioteca()[chave]; if(!meta) return;
-  atualObjeto=meta; detalheOrigem=telaAtual; abrirObjetoAtual(false);
+  atualObjeto=meta; atualId=null; detalheOrigem=telaAtual; abrirObjetoAtual(false);
 }
 var _enriquecendo=false;
 function enriquecerBiblioteca(){
