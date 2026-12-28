@@ -1,8 +1,8 @@
 {
   "app": "Locadora",
-  "versao": "1.1.0",
-  "codigo_versao": 2,
+  "versao": "1.1.1",
+  "codigo_versao": 3,
   "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "notas": "Busca na internet dentro do app. APK entregue pela conversa; Release ainda não publicada."
+  "notas": "Correção do ícone (bordas brancas) + adaptive icon. APK entregue pela conversa; Release ainda não publicada."
 }
