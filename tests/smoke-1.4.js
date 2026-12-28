@@ -9,7 +9,7 @@ const java=fs.readFileSync('app/java/com/locadora/app/MainActivity.java','utf8')
 function ok(c,m){if(!c){console.error('FALHOU',m);process.exit(1)}console.log('ok',m)}
 
 // --- estático ---
-ok(/versionCode="9"/.test(man)&&/versionName="1.4.0"/.test(man),'versao 1.4.0/9');
+ok(parseInt((man.match(/versionCode="(\d+)"/)||[])[1],10)>=9,"versao 1.4.0/9 ou maior");
 ok(html.includes('id="trailerModal"')&&html.includes('fecharTrailer()'),'modal de trailer no app');
 ok(html.includes('youtube-nocookie.com/embed/'),'player incorporado youtube-nocookie');
 ok(!/function assistirTrailer\([^)]*\)\{\s*var consulta[^}]*abrirUrl/.test(html),

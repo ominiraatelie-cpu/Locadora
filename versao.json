@@ -1,11 +1,11 @@
 {
   "app": "Locadora",
-  "versao": "1.4.0",
-  "codigo_versao": 9,
+  "versao": "1.4.1",
+  "codigo_versao": 10,
   "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.4.0.apk.b64",
-  "sha256": "6e53bd3194299eff9b6913f1c5beeb9246af92522185de2603f555f630a431d0",
-  "tamanho": 83654,
-  "notas": "Trailer dentro do app: toca incorporado na propria Locadora (modal com voltar/fechar e tela cheia), sem sair pro YouTube; Abrir no YouTube fica como reserva."
+  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.4.1.apk.b64",
+  "sha256": "8976147f9f28bb5ff3e751769bdc2b98beeb9c8d2c44efc0140fec340340ae86",
+  "tamanho": 87750,
+  "notas": "Ficha nova do esboco aprovado: cartaz sem corte, acoes compactas, resenha recolhivel; Minha prateleira virou Quero assistir."
 }

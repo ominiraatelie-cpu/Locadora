@@ -55,7 +55,7 @@ run(`salvarResenha();`);
 ok(el('scr-detalhe').innerHTML===antes,'salvar resenha nao troca a ficha');
 ok(!el('scr-detalhe').innerHTML.includes('>Ghosts<'),'Ghosts nao reabriu');
 ok(JSON.parse(store.resenhas)['a mulher rei']==='Perfeito','resenha salva');
-ok(el('resenhaBox').innerHTML.includes('Apagar resenha'),'botao apagar aparece na caixinha');
+ok(el('resenhaInner').innerHTML.includes('Apagar resenha'),'botao apagar aparece na caixinha');
 // 4) Apagar resenha também não navega
 run(`apagarResenha();`);
 ok(el('scr-detalhe').innerHTML===antes,'apagar resenha nao troca a ficha');

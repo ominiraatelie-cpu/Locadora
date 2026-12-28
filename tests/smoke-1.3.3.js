@@ -9,7 +9,7 @@ const man=fs.readFileSync('app/AndroidManifest.xml','utf8');
 function ok(c,m){if(!c){console.error('FALHOU',m);process.exit(1)}console.log('ok',m)}
 
 // --- estático ---
-ok(/versionCode="(8|9)"/.test(man),'versao 1.3.3/8 ou maior');
+ok(parseInt((man.match(/versionCode="(\d+)"/)||[])[1],10)>=8,'versao 1.3.3/8 ou maior');
 ok(!/position:sticky/.test(html),'sem sticky (1.3.1)');
 ok(/\.top\{[^}]*background:#0d0d0f[^}]*position:fixed/.test(html),'cabecalho fixo opaco (1.3.1)');
 ok(!/function salvarResenha\(\)\{[^}]*recarregarFicha/.test(html),'salvarResenha sem recarregarFicha (1.3.2)');
@@ -98,7 +98,7 @@ ok(run(`escolherMeta([{titulo_pt:'Outra Coisa',titulo_original:'Outra Coisa',tip
 
 // ficha tem correção de tipo e continua no mesmo título ao corrigir
 run(`abrirDetalhe('mulher-rei',true);`);
-ok(el('scr-detalhe').innerHTML.includes('Isso é filme ou série?'),'ficha com correcao de tipo');
+ok(!el('scr-detalhe').innerHTML.includes('Isso é filme ou série?'),'tipo conhecido nao pergunta na ficha (1.4.1)');
 run(`definirTipoManual('A Mulher Rei','filme');`);
 ok(el('scr-detalhe').innerHTML.includes('A Mulher Rei'),'corrigir tipo mantem a ficha');
 el('resenhaTexto').value='Perfeito';
