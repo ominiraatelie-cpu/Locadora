@@ -8,8 +8,9 @@ avisos de episódios novos e atualização por cima do app instalado (⚙️ →
 ## Backend (este repositório)
 - `catalogo.json` — catálogo que o app lê ao abrir; atualizado semanalmente com salvos novos.
   Inclui `episodios_novos` (datas dos próximos episódios) e `notificacoes`.
-- `versao.json` — versão atual e `apk_url`, consultados pelo botão Atualizar.
-- Releases — APK assinado publicado pelo workflow em push de tag `v*`.
+- `versao.json` — versão atual, consultada pelo botão Atualizar (⚙️).
+- `atualizacoes/locadora-<versao>.apk.b64` — APK assinado em base64; o app baixa,
+  confere tamanho/SHA-256 e instala por cima. Fluxo completo em `docs/atualizacao.md`.
 
 ## Código-fonte
 - `app/` — AndroidManifest, Java (Activity + WebView, sem AndroidX), assets (HTML/CSS/JS

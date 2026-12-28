@@ -15,7 +15,7 @@ PLATFORM="$(ls -d "$ANDROID_SDK_ROOT"/platforms/android-*/ | sort -V | tail -1)"
 ANDROID_JAR="${PLATFORM}android.jar"
 export PATH="$JAVA_HOME/bin:$PATH"
 
-VERSION_NAME="${VERSION_NAME:-1.1.1}"
+VERSION_NAME="${VERSION_NAME:-1.2.0}"
 OUT="dist/locadora-${VERSION_NAME}.apk"
 mkdir -p build/gen build/classes build/dex dist
 

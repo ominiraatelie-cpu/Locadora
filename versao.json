@@ -1,8 +1,11 @@
 {
   "app": "Locadora",
-  "versao": "1.1.1",
-  "codigo_versao": 3,
+  "versao": "1.2.0",
+  "codigo_versao": 4,
   "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "notas": "Correção do ícone (bordas brancas) + adaptive icon. APK entregue pela conversa; Release ainda não publicada."
+  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.2.0.apk.b64",
+  "sha256": "a809cd2372c84156f31e558ccc3e6b4c71b171bbb68d8d66fdeb647ce1e45b83",
+  "tamanho": 79558,
+  "notas": "Atualizar de verdade (baixa e instala por cima), ícone sem bordas brancas, Biblioteca no menu principal (Assistindo com último episódio / Séries que já acabei / Filmes assistidos), filtro Filmes/Séries e tamanho da letra ajustável."
 }

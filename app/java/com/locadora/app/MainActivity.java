@@ -1,7 +1,11 @@
 package com.locadora.app;
 
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.provider.Settings;
+import android.util.Base64;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -27,6 +31,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.text.Normalizer;
 import java.util.List;
 
@@ -118,6 +123,25 @@ public class MainActivity extends Activity {
             if (ligado) Notifier.reagendar(MainActivity.this);
             else Notifier.cancelarTudo(MainActivity.this);
         }
+        @JavascriptInterface public String getProgresso() {
+            return prefs.getString("progresso", "{}");
+        }
+        @JavascriptInterface public void setProgresso(String json) {
+            prefs.edit().putString("progresso", json).apply();
+        }
+        @JavascriptInterface public String getEstados() {
+            return prefs.getString("estados", "{}");
+        }
+        @JavascriptInterface public void setEstados(String json) {
+            prefs.edit().putString("estados", json).apply();
+        }
+        @JavascriptInterface public String getFonte() {
+            return prefs.getString("tamanho_letra", "normal");
+        }
+        @JavascriptInterface public void setFonte(String valor) {
+            if ("pequena".equals(valor) || "normal".equals(valor) || "grande".equals(valor))
+                prefs.edit().putString("tamanho_letra", valor).apply();
+        }
         @JavascriptInterface public String versaoApp() {
             try {
                 return getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -166,55 +190,132 @@ public class MainActivity extends Activity {
             prefs.edit().putString("episodios", json).apply();
             Notifier.reagendar(MainActivity.this);
         }
-        /** Botão Atualizar (⚙️): consulta versao.json; se houver versão nova
-         *  com apk_url, baixa e instala por cima preservando os dados. */
+        /** Botão Atualizar (⚙️): consulta versao.json no GitHub; se houver
+         *  versão nova, baixa o APK publicado como texto base64
+         *  (atualizacoes/locadora-<versao>.apk.b64), confere tamanho e
+         *  SHA-256 e instala por cima via PackageInstaller, preservando
+         *  os dados. Sem versão nova, diz que já está atualizado. */
         @JavascriptInterface public void verificarAtualizacao() {
             new Thread(new Runnable() { @Override public void run() {
                 try {
-                    JSONObject v = new JSONObject(baixarTexto(VERSAO_URL));
+                    JSONObject v = new JSONObject(
+                        baixarTexto(VERSAO_URL + "?t=" + System.currentTimeMillis()));
                     int codigoNovo = v.optInt("codigo_versao", 0);
                     int codigoAtual = getPackageManager()
                         .getPackageInfo(getPackageName(), 0).versionCode;
-                    String apkUrl = v.optString("apk_url", "");
-                    if (codigoNovo <= codigoAtual || apkUrl.isEmpty() || "null".equals(apkUrl)) {
-                        js("window.onUpdateResult && onUpdateResult('atualizado',"
-                           + "'Você já está na versão mais nova da Locadora. Catálogo recarregado.')");
+                    String versaoNova = v.optString("versao", "");
+                    if (codigoNovo <= codigoAtual) {
+                        resultadoAtualizacao("atualizado",
+                            "Você já está na versão mais nova da Locadora"
+                            + (versaoNova.isEmpty() ? "" : " (" + versaoNova + ")")
+                            + ". Catálogo recarregado ✨");
                         return;
                     }
-                    js("window.onUpdateResult && onUpdateResult('baixando',"
-                       + "'Baixando a versão nova…')");
-                    File dir = new File(getCacheDir(), "updates");
-                    if (!dir.exists()) dir.mkdirs();
-                    File apk = new File(dir, "locadora.apk");
-                    baixarArquivo(apkUrl, apk);
-                    Uri uri = Uri.parse("content://com.locadora.app.fileprovider/updates/locadora.apk");
-                    Intent i = new Intent(Intent.ACTION_VIEW);
-                    i.setDataAndType(uri, "application/vnd.android.package-archive");
-                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
-                               | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    final Intent instalar = i;
-                    runOnUiThread(new Runnable() {
-                        @Override public void run() {
-                        try { startActivity(instalar); }
-                        catch (Exception e) {
-                            js("window.onUpdateResult && onUpdateResult('erro',"
-                               + "'O Android não deixou abrir o instalador. "
-                               + "Permita instalar apps desta fonte e tente de novo.')");
-                        }
-                        }
-                    });
+                    String b64Url = v.optString("apk_b64_url", "");
+                    String apkUrl = v.optString("apk_url", "");
+                    if ((b64Url.isEmpty() || "null".equals(b64Url))
+                            && (apkUrl.isEmpty() || "null".equals(apkUrl))) {
+                        resultadoAtualizacao("erro",
+                            "Tem versão nova (" + versaoNova + "), mas ela ainda não foi "
+                            + "publicada pra baixar. Tente de novo mais tarde.");
+                        return;
+                    }
+                    // Android 8+: instalar pela Locadora precisa de permissão própria
+                    if (!getPackageManager().canRequestPackageInstalls()) {
+                        resultadoAtualizacao("permissao",
+                            "Pra atualizar sozinha, a Locadora precisa da sua permissão: "
+                            + "na tela que abriu, ligue “Permitir desta fonte” e depois "
+                            + "toque em Atualizar de novo.");
+                        runOnUiThread(new Runnable() { @Override public void run() {
+                            try {
+                                startActivity(new Intent(
+                                    Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                    Uri.parse("package:" + getPackageName())));
+                            } catch (Exception e) {
+                                toast("Abra Ajustes → Apps → Locadora → Instalar apps "
+                                    + "desconhecidos e permita.");
+                            }
+                        } });
+                        return;
+                    }
+                    resultadoAtualizacao("baixando",
+                        "Baixando a versão " + versaoNova + "…");
+                    byte[] apkBytes;
+                    if (!b64Url.isEmpty() && !"null".equals(b64Url)) {
+                        String texto = baixarTexto(b64Url)
+                            .replaceAll("\\s+", "");
+                        apkBytes = Base64.decode(texto, Base64.DEFAULT);
+                    } else {
+                        File dir = new File(getCacheDir(), "updates");
+                        if (!dir.exists()) dir.mkdirs();
+                        File tmp = new File(dir, "locadora.apk");
+                        baixarArquivo(apkUrl, tmp);
+                        apkBytes = java.nio.file.Files.readAllBytes(tmp.toPath());
+                    }
+                    resultadoAtualizacao("conferindo", "Conferindo o arquivo baixado…");
+                    long tamanhoEsperado = v.optLong("tamanho", 0);
+                    String shaEsperado = v.optString("sha256", "").toLowerCase();
+                    if ((tamanhoEsperado > 0 && apkBytes.length != tamanhoEsperado)
+                            || (!shaEsperado.isEmpty()
+                                && !sha256Hex(apkBytes).equals(shaEsperado))) {
+                        resultadoAtualizacao("erro",
+                            "O arquivo da atualização veio incompleto ou diferente do "
+                            + "publicado, então não instalei nada. Confira a internet "
+                            + "e toque em Atualizar de novo.");
+                        return;
+                    }
+                    resultadoAtualizacao("instalando",
+                        "Pronto pra instalar a versão " + versaoNova
+                        + " — o Android vai pedir um toque em “Instalar”.");
+                    instalarApk(apkBytes);
                 } catch (Exception e) {
-                    js("window.onUpdateResult && onUpdateResult('erro',"
-                       + "'Não consegui verificar agora. Confira a internet e tente de novo.')");
+                    resultadoAtualizacao("erro",
+                        "Não consegui verificar agora. Confira a internet e tente de novo.");
                 }
             } }).start();
+        }
+        private void resultadoAtualizacao(String status, String msg) {
+            js("window.onUpdateResult && onUpdateResult(" + JSONObject.quote(status)
+               + "," + JSONObject.quote(msg) + ")");
+        }
+        /** Instala o APK por cima do app atual (mesma assinatura = dados
+         *  preservados). O Android mostra a confirmação; o resultado cai
+         *  no InstallReceiver. */
+        private void instalarApk(byte[] apkBytes) throws Exception {
+            PackageInstaller instalador = getPackageManager().getPackageInstaller();
+            PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(
+                PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            params.setAppPackageName(getPackageName());
+            params.setSize(apkBytes.length);
+            int sessionId = instalador.createSession(params);
+            PackageInstaller.Session sessao = instalador.openSession(sessionId);
+            try {
+                java.io.OutputStream out = sessao.openWrite("locadora.apk", 0, apkBytes.length);
+                out.write(apkBytes);
+                sessao.fsync(out);
+                out.close();
+                Intent retorno = new Intent(MainActivity.this, InstallReceiver.class);
+                int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+                if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
+                PendingIntent pendente = PendingIntent.getBroadcast(
+                    MainActivity.this, sessionId, retorno, flags);
+                sessao.commit(pendente.getIntentSender());
+            } finally {
+                sessao.close();
+            }
+        }
+        private String sha256Hex(byte[] dados) throws Exception {
+            byte[] hash = MessageDigest.getInstance("SHA-256").digest(dados);
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) sb.append(String.format("%02x", b));
+            return sb.toString();
         }
     }
 
     static String baixarTexto(String url) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000); c.setReadTimeout(20000);
-        c.setRequestProperty("User-Agent", "Locadora/1.1.0");
+        c.setRequestProperty("User-Agent", "Locadora/1.2.0");
         try (BufferedReader r = new BufferedReader(
                 new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder(); String l;
@@ -227,7 +328,7 @@ public class MainActivity extends Activity {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(20000); c.setReadTimeout(60000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "Locadora/1.1.0");
+        c.setRequestProperty("User-Agent", "Locadora/1.2.0");
         try (InputStream in = c.getInputStream();
              FileOutputStream out = new FileOutputStream(destino)) {
             byte[] buf = new byte[16384]; int n;
