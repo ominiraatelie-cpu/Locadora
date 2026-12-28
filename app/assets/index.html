@@ -5,94 +5,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Locadora</title>
 <style>
-:root{--f:1}
+:root{--f:1;--bg:#0d0d0f;--panel:#1a1a1e;--panel2:#232329;--txt:#f5efe4;--mut:#b8b0a1;--gold:#f5b921;--vinho:#7a1f2b;--line:#2c2c33}
 body.fonte-pequena{--f:.9}
 body.fonte-grande{--f:1.22}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#17100d;color:#fff7ea;padding-bottom:84px;font-size:calc(16.5px*var(--f))}
-.top{background:linear-gradient(180deg,#5c1616,#3d0f12);padding:14px 16px 12px;text-align:center;position:sticky;top:0;z-index:20}
-.lights{letter-spacing:6px;color:#ffd76a;font-size:11px;text-shadow:0 0 8px #ffb300}
-.logo{font-size:34px;font-weight:900;letter-spacing:2px;color:#ffe9b0;text-shadow:0 0 14px rgba(255,170,0,.85),0 2px 0 #7a2b00;line-height:1.05}
-.tag{font-size:calc(13.5px*var(--f));color:#ffd9c2;margin-top:3px}
-.gear{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,215,106,.5);color:#ffd76a;font-size:22px}
-.body{padding:14px}
-.search{width:100%;background:#2a1c14;border:1px solid #57371f;border-radius:999px;padding:13px 16px;color:#fff7ea;font-size:calc(17px*var(--f));outline:none}
-.search::placeholder{color:#cdb59d}
-.shelf{margin-top:18px}.shelf h3{margin:0 0 9px;font-size:calc(18.5px*var(--f));color:#ffd76a}
-.row{display:flex;gap:11px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
-.card{flex:0 0 calc(118px*var(--f));background:none;border:0;padding:0;text-align:left;color:inherit}
-.poster{height:162px;border-radius:10px;display:flex;align-items:flex-end;padding:9px;font-weight:900;font-size:calc(16.5px*var(--f));line-height:1.15;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75);border:2px solid rgba(255,215,106,.35);position:relative;overflow:hidden;background-size:cover;background-position:center}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);padding-bottom:96px;font-size:calc(16.5px*var(--f))}
+.top{background:var(--bg);padding:16px 16px 10px;text-align:center;position:sticky;top:0;z-index:20}
+.logo{font-size:calc(30px*var(--f));font-weight:800;color:var(--txt);line-height:1.1}
+.tag{font-size:calc(14px*var(--f));color:var(--mut);margin-top:2px}
+.gear{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:17px}
+.body{padding:12px 16px 16px}
+.search{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:13px 18px;color:var(--txt);font-size:calc(16.5px*var(--f));outline:none}
+.search::placeholder{color:var(--mut)}
+.shelf{margin-top:20px}.shelf h3{margin:0 0 10px;font-size:calc(19px*var(--f));color:var(--txt)}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;align-items:stretch}.row::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc(122px*var(--f));background:none;border:0;padding:0;text-align:left;color:inherit;display:flex;flex-direction:column}
+.poster{width:100%;aspect-ratio:2/3;border-radius:10px;display:flex;align-items:flex-end;padding:9px;font-weight:800;font-size:calc(16px*var(--f));line-height:1.15;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75);position:relative;overflow:hidden;background-size:cover;background-position:center}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.seen{position:absolute;top:7px;left:7px;background:#ffb300;color:#3a1c00;font-size:calc(11px*var(--f));font-weight:900;border-radius:999px;padding:3px 8px;z-index:2;text-shadow:none}
-.newb{position:absolute;top:7px;right:7px;background:#c62828;color:#fff;font-size:calc(11px*var(--f));font-weight:900;border-radius:999px;padding:3px 8px;z-index:2}
-.meta{font-size:calc(13.5px*var(--f));color:#cdb59d;margin-top:5px;line-height:1.35}
-.meta b{color:#fff7ea;font-size:calc(14.5px*var(--f));display:block}
+.seen{position:absolute;top:7px;left:7px;background:var(--gold);color:#2a1c00;font-size:calc(11px*var(--f));font-weight:800;border-radius:999px;padding:3px 8px;z-index:2;text-shadow:none}
+.newb{position:absolute;top:7px;right:7px;background:#c62828;color:#fff;font-size:calc(11px*var(--f));font-weight:800;border-radius:999px;padding:3px 8px;z-index:2}
+.meta{font-size:calc(13px*var(--f));color:var(--mut);margin-top:6px;line-height:1.35;min-height:calc(58px*var(--f))}
+.meta b{color:var(--txt);font-size:calc(14.5px*var(--f));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(40px*var(--f))}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.grid .card{flex:none}
-.grid .poster{height:150px}
-.chip{display:inline-block;background:#2a1c14;border:1px solid #8a5a2b;color:#ffd76a;border-radius:999px;padding:5px 11px;font-size:calc(14px*var(--f));font-weight:700;margin:2px 3px 2px 0}
-.nav{position:fixed;left:0;right:0;bottom:0;display:flex;border-top:1px solid #57371f;background:#211510;z-index:30}
-.nav button{flex:1;background:none;border:0;color:#cdb59d;padding:11px 1px 15px;font-size:calc(14.5px*var(--f));line-height:1.2;font-weight:700}
-.nav button.on{color:#ffd76a}
+.grid .card{flex:none;width:100%}
+.chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:5px 11px;font-size:calc(14px*var(--f));font-weight:700;margin:2px 3px 2px 0}
+.hero{position:relative;border-radius:12px;overflow:hidden;border-left:5px solid var(--gold);margin-top:16px;min-height:190px;display:flex;align-items:flex-end;background-size:cover;background-position:center top;width:100%;border-top:0;border-right:0;border-bottom:0;padding:0;text-align:left;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero .hgrad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82))}
+.hero .hinfo{position:relative;z-index:2;padding:16px;width:100%;display:flex;align-items:flex-end;gap:10px}
+.hero .hinfo .ht{flex:1;min-width:0}
+.hero .hinfo b{font-size:calc(26px*var(--f));display:block;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.hero .hinfo small{color:#e8e0cf;font-size:calc(14px*var(--f))}
+.hero .hbtn{background:var(--gold);color:#2a1c00;border-radius:10px;padding:11px 18px;font-weight:800;font-size:calc(15.5px*var(--f));white-space:nowrap}
+.continuar{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#2b0f14;border:1.5px solid var(--gold);border-radius:12px;padding:13px 16px;margin-top:14px;color:var(--txt)}
+.continuar .play{color:var(--gold);font-size:calc(24px*var(--f))}
+.continuar b{display:block;font-size:calc(16.5px*var(--f))}
+.continuar small{color:#d8cdb8;font-size:calc(14px*var(--f))}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;border-top:1px solid var(--line);background:#101013;z-index:30}
+.nav button{flex:1;background:none;border:0;color:var(--mut);padding:9px 1px 14px;font-size:calc(16px*var(--f));line-height:1.25;font-weight:700}
+.nav button .ic{display:block;font-size:calc(21px*var(--f));line-height:1.15}
+.nav button.on{color:var(--gold)}
 .hidden{display:none!important}
-.detail .big{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:16px;font-size:calc(29px*var(--f));font-weight:900;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85);position:relative;overflow:hidden;background-size:cover;background-position:center;border:2px solid rgba(255,215,106,.35)}
+.detail .big{height:300px;border-radius:14px;display:flex;align-items:flex-end;padding:16px;font-size:calc(28px*var(--f));font-weight:800;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85);position:relative;overflow:hidden;background-size:cover;background-position:center}
 .detail .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .detail .big span{position:relative;z-index:2}
-.detail p,.txt{font-size:calc(16.5px*var(--f));line-height:1.6;color:#f3e4cf}
-.back{background:none;border:0;color:#ffd76a;font-weight:800;padding:4px 0 12px;font-size:calc(16.5px*var(--f))}
-.btn{display:block;width:100%;background:#ffb300;color:#3a1c00;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:calc(17px*var(--f));margin-top:12px}
-.btn2{background:#2a1c14;color:#ffd76a;border:1px solid #8a5a2b}
+.detail p,.txt{font-size:calc(16.5px*var(--f));line-height:1.6;color:#e9e1d2}
+.back{background:none;border:0;color:var(--gold);font-weight:700;padding:4px 0 12px;font-size:calc(16.5px*var(--f))}
+.btn{display:block;width:100%;background:var(--gold);color:#2a1c00;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:calc(16.5px*var(--f));margin-top:12px}
+.btn2{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
 .btn.on{background:#2e7d32;color:#fff;border:1px solid #2e7d32}
-.setrow{display:flex;justify-content:space-between;align-items:center;background:#241811;border:1px solid #57371f;border-radius:12px;padding:14px;margin-top:10px;font-size:calc(17px*var(--f));width:100%;color:#fff7ea;text-align:left}
-.setrow small{display:block;color:#a98f73;font-size:calc(14px*var(--f));margin-top:3px;line-height:1.4}
-.why{background:#241811;border-left:3px solid #ffb300;border-radius:8px;padding:9px 11px;font-size:calc(15px*var(--f));color:#f3e4cf;margin-top:6px;line-height:1.5}
-.doubt{background:#241811;border:1px dashed #8a5a2b;border-radius:12px;padding:12px;margin-top:10px;font-size:calc(15.5px*var(--f));color:#f3e4cf;line-height:1.55}
+.btn.perigo{background:var(--panel2);color:#ff9d9d;border:1px solid #5a2b2b}
+.setrow{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;font-size:calc(16.5px*var(--f));width:100%;color:var(--txt);text-align:left}
+.setrow small{display:block;color:var(--mut);font-size:calc(13.5px*var(--f));margin-top:3px;line-height:1.4}
+.why{background:var(--panel);border-left:3px solid var(--gold);border-radius:8px;padding:9px 11px;font-size:calc(15px*var(--f));color:#e9e1d2;margin-top:6px;line-height:1.5}
+.doubt{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:10px;font-size:calc(15.5px*var(--f));color:#e9e1d2;line-height:1.55}
 .rec{margin-top:16px}
-.rec .poster{height:190px}
-.switch{width:52px;height:30px;border-radius:999px;background:#57371f;position:relative;flex:0 0 52px}
-.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#cdb59d;transition:.2s}
-.switch.on{background:#ffb300}.switch.on::after{left:25px;background:#3a1c00}
-.status{font-size:calc(14px*var(--f));color:#a98f73;text-align:center;margin-top:14px;line-height:1.5}
-.watched{display:flex;gap:12px;align-items:center;background:#241811;border:1px solid #57371f;border-radius:12px;padding:10px;margin-top:10px;width:100%;color:#fff7ea;text-align:left}
-.watched .thumb{flex:0 0 56px;width:56px;height:80px;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:5px;font-weight:900;font-size:calc(11px*var(--f));line-height:1.1;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8);border:1px solid rgba(255,215,106,.35)}
+.rec .poster{aspect-ratio:auto;height:210px}
+.switch{width:52px;height:30px;border-radius:999px;background:var(--panel2);position:relative;flex:0 0 52px}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--mut);transition:.2s}
+.switch.on{background:var(--gold)}.switch.on::after{left:25px;background:#2a1c00}
+.status{font-size:calc(13.5px*var(--f));color:var(--mut);text-align:center;margin-top:14px;line-height:1.5}
+.watched{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px;width:100%;color:var(--txt);text-align:left}
+.watched .thumb{flex:0 0 56px;width:56px;height:80px;border-radius:8px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:5px;font-weight:800;font-size:calc(11px*var(--f));line-height:1.1;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8)}
 .watched .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .watched .wt{flex:1;min-width:0}
-.watched .wt b{display:block;font-size:calc(17px*var(--f));line-height:1.25}
-.watched .wt small{color:#a98f73;font-size:calc(13.5px*var(--f))}
-.unmark{flex:0 0 auto;background:#2a1c14;border:1px solid #8a5a2b;color:#ffd76a;border-radius:999px;padding:8px 12px;font-weight:800;font-size:calc(13.5px*var(--f))}
-.tabs{display:flex;gap:8px;margin-top:14px}
-.tabs button{flex:1;background:#2a1c14;border:1px solid #57371f;color:#cdb59d;border-radius:999px;padding:11px 4px;font-weight:900;font-size:calc(16px*var(--f))}
-.tabs button.on{background:#ffb300;color:#3a1c00;border-color:#ffb300}
-.prog{background:#241811;border:1px solid #57371f;border-radius:12px;padding:14px;margin-top:14px}
-.prog b{font-size:calc(17px*var(--f))}
+.watched .wt b{display:block;font-size:calc(16.5px*var(--f));line-height:1.25}
+.watched .wt small{color:var(--mut);font-size:calc(13.5px*var(--f));display:block;line-height:1.45}
+.watched .wt small.resenhaTrecho{color:#e9d9ae;font-style:italic}
+.unmark{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:8px 12px;font-weight:700;font-size:calc(13.5px*var(--f))}
+.tabs{display:flex;gap:9px;margin-top:14px}
+.tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 20px;font-weight:700;font-size:calc(15.5px*var(--f))}
+.tabs button.on{background:var(--vinho);color:#fff;border-color:var(--vinho)}
+.prog,.resenhaBox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.prog b,.resenhaBox b{font-size:calc(16.5px*var(--f))}
 .prog .linha{display:flex;align-items:center;gap:10px;margin-top:12px}
 .prog .linha span{flex:1;font-size:calc(16px*var(--f))}
 .step{display:flex;align-items:center;gap:8px}
-.step button{width:44px;height:44px;border-radius:50%;background:#2a1c14;border:1px solid #8a5a2b;color:#ffd76a;font-size:22px;font-weight:900}
+.step button{width:44px;height:44px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);color:var(--gold);font-size:22px;font-weight:800}
 .step b{min-width:34px;text-align:center;font-size:calc(19px*var(--f))}
-.grupoAssistidos{color:#ffd76a;margin:20px 0 2px;font-size:calc(19px*var(--f))}
+.resenhaBox textarea{width:100%;min-height:96px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:calc(16px*var(--f));line-height:1.5;font-family:inherit;margin-top:10px;resize:vertical}
+.resenhaBox small{color:var(--mut);font-size:calc(13px*var(--f))}
+.grupoAssistidos{color:var(--txt);margin:20px 0 2px;font-size:calc(18.5px*var(--f))}
 .fontopts{display:flex;gap:8px;margin-top:10px}
-.fontopts button{flex:1;background:#2a1c14;border:1px solid #57371f;color:#cdb59d;border-radius:12px;padding:12px 4px;font-weight:800}
-.fontopts button.on{background:#ffb300;color:#3a1c00;border-color:#ffb300}
+.fontopts button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:12px 4px;font-weight:700}
+.fontopts button.on{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
 #fontePequena{font-size:14px}#fonteNormal{font-size:17px}#fonteGrande{font-size:20px}
-h3.sec{color:#ffd76a;margin:4px 0 6px;font-size:calc(21px*var(--f))}
+h3.sec{color:var(--txt);margin:4px 0 6px;font-size:calc(21px*var(--f))}
 </style>
 </head>
 <body>
 <div class="top">
-  <button class="gear" onclick="show('config')" aria-label="Configurações">⚙️</button>
-  <div class="lights">● ● ● ● ● ● ● ●</div>
-  <div class="logo">LOCADORA</div>
-  <div class="tag">seus filmes e séries dos salvos 🎬🍿</div>
+  <button class="gear" onclick="show('config')" aria-label="Configurações">⚙</button>
+  <div class="logo">Locadora</div>
+  <div class="tag">Seus filmes e séries dos salvos</div>
 </div>
 
 <div class="body">
   <div id="scr-inicio">
-    <input class="search" id="busca" type="search" placeholder="🔎 Buscar filme ou série…" oninput="buscar(this.value)">
+    <input class="search" id="busca" type="search" placeholder="Buscar filme ou série..." oninput="buscar(this.value)">
     <div class="tabs">
       <button id="filtroTudo" class="on" onclick="definirFiltro('tudo')">Tudo</button>
-      <button id="filtroFilmes" onclick="definirFiltro('filme')">🎬 Filmes</button>
-      <button id="filtroSeries" onclick="definirFiltro('serie')">📺 Séries</button>
+      <button id="filtroFilmes" onclick="definirFiltro('filme')">Filmes</button>
+      <button id="filtroSeries" onclick="definirFiltro('serie')">Séries</button>
     </div>
     <div id="prateleiras"></div>
     <div id="resultados" class="hidden"></div>
@@ -102,20 +116,20 @@ h3.sec{color:#ffd76a;margin:4px 0 6px;font-size:calc(21px*var(--f))}
   <div id="scr-detalhe" class="detail hidden"></div>
 
   <div id="scr-pravoce" class="hidden">
-    <h3 class="sec">🍿 Pra você</h3>
+    <h3 class="sec">Pra você</h3>
     <p class="txt">Recomendações pelo seu gosto nos salvos e no que você já assistiu. Fora do catálogo, pra descobrir coisa nova.</p>
     <div id="recomendacoes"></div>
   </div>
 
   <div id="scr-duvidosos" class="hidden">
-    <h3 class="sec">🤔 Duvidosos</h3>
+    <h3 class="sec">Duvidosos</h3>
     <p class="txt">Reels em que não deu pra confirmar o filme ou a série. Nada entra inventado — você me diz o que é e eu coloco na prateleira.</p>
     <div id="duvidosos"></div>
   </div>
 
   <div id="scr-config" class="hidden">
     <button class="back" onclick="show('inicio')">← voltar</button>
-    <h3 class="sec">⚙️ Configurações</h3>
+    <h3 class="sec">Configurações</h3>
     <button class="setrow" onclick="atualizar()"><div>⟳ Atualizar o app<small id="updateStatus">Baixa e instala por cima, sem desinstalar e sem perder nada</small></div><b style="color:#ffd76a">›</b></button>
     <button class="setrow" onclick="recarregarCatalogo(true)"><div>✨ Catálogo<small id="catalogoInfo">Renova toda semana com seus salvos novos</small></div><b style="color:#ffd76a">›</b></button>
     <div class="setrow"><div>🔔 Avisos de episódios novos<small>Notificação no celular no dia em que sair episódio novo das séries que você acompanha</small></div><div class="switch" id="swNotif" onclick="toggleNotif()"></div></div>
@@ -126,22 +140,23 @@ h3.sec{color:#ffd76a;margin:4px 0 6px;font-size:calc(21px*var(--f))}
         <button id="fonteNormal" onclick="definirFonte('normal')">Normal</button>
         <button id="fonteGrande" onclick="definirFonte('grande')">Grande</button>
       </div></div>
-    <div class="setrow"><div>ℹ️ Sobre<small id="sobreInfo">Locadora</small></div></div>
+    <div class="setrow" style="display:block"><div>Não quero assistir<small>Títulos escondidos do catálogo. Toque em Restaurar pra trazer de volta.</small></div><div id="listaEscondidos"></div></div>
+    <div class="setrow"><div>Sobre<small id="sobreInfo">Locadora</small></div></div>
     <p class="txt">O catálogo novo da semana aparece sozinho aqui dentro, sem reinstalar nada. O Atualizar é só pra quando sair versão nova do app — o Android pede um toque em “Instalar” pra confirmar (na primeira vez, ele também pede pra permitir instalar pela Locadora), e seus “já assisti” continuam guardados.</p>
   </div>
 
   <div id="scr-assistidos" class="hidden">
     <button class="back" onclick="show('inicio')">← voltar</button>
-    <h3 class="sec">📚 Minha biblioteca</h3>
+    <h3 class="sec">Minha biblioteca</h3>
     <p class="txt">Toque num título pra abrir a ficha e mudar o estado (assistindo, já acabei ou já assisti). O botão Tirar remove da biblioteca.</p><div id="listaAssistidos"></div>
   </div>
 </div>
 
 <div class="nav">
-  <button id="nav-inicio" class="on" onclick="show('inicio')">🏠 Início</button>
-  <button id="nav-assistidos" onclick="verAssistidos()">📚 Biblioteca</button>
-  <button id="nav-pravoce" onclick="show('pravoce')">🍿 Pra você</button>
-  <button id="nav-duvidosos" onclick="show('duvidosos')">🤔 Duvidosos</button>
+  <button id="nav-inicio" class="on" onclick="show('inicio')"><span class="ic">⌂</span>Início</button>
+  <button id="nav-assistidos" onclick="verAssistidos()"><span class="ic">▤</span>Biblioteca</button>
+  <button id="nav-pravoce" onclick="show('pravoce')"><span class="ic">♥</span>Pra você</button>
+  <button id="nav-duvidosos" onclick="show('duvidosos')"><span class="ic">?</span>Duvidosos</button>
 </div>
 
 <script>
@@ -269,17 +284,28 @@ function textoProgresso(titulo){
   var pr=progressoDe(titulo);
   return pr?('Último assistido: T'+pr.t+' E'+pr.e):'';
 }
-function limitesSerie(duracao){
+function limitesSerie(duracao,porTemporada){
   var d=norm(duracao||'');
   var mt=d.match(/(\d+)\s*temporada/), me=d.match(/(\d+)\s*(episodio|capitulo)/);
-  return {temporadas:mt?parseInt(mt[1],10):0, episodios:me?parseInt(me[1],10):0};
+  var lista=Array.isArray(porTemporada)?porTemporada.filter(function(n){return n>0;}):[];
+  return {temporadas:mt?parseInt(mt[1],10):(lista.length||0),
+    episodios:me?parseInt(me[1],10):0, porTemporada:lista};
+}
+function maxEpisodio(lim,temporada){
+  if(lim.porTemporada&&lim.porTemporada[temporada-1]) return lim.porTemporada[temporada-1];
+  if(lim.temporadas===1&&lim.episodios) return lim.episodios;
+  return 0; // sem dado por temporada, não inventa limite
 }
 var _progChave='',_progTitulo='',_progT=1,_progE=1,_progLim={temporadas:0,episodios:0};
 function progressoHTML(t){
   if(t.tipo!=='serie') return '';
   var pr=progressoDe(t.titulo_pt);
   _progChave=norm(t.titulo_pt); _progTitulo=t.titulo_pt;
-  _progT=pr?pr.t:1; _progE=pr?pr.e:1; _progLim=limitesSerie(t.duracao);
+  _progLim=limitesSerie(t.duracao,t.episodios_por_temporada);
+  _progT=pr?pr.t:1; _progE=pr?pr.e:1;
+  if(_progLim.temporadas) _progT=Math.min(_progT,_progLim.temporadas);
+  var _maxEp=maxEpisodio(_progLim,_progT);
+  if(_maxEp) _progE=Math.min(_progE,_maxEp);
   var total=_progLim.temporadas?(' de '+_progLim.temporadas+' temporada'+(_progLim.temporadas>1?'s':'')):'';
   return '<div class="prog"><b>📺 Último episódio assistido</b>'
     +'<div class="txt" id="progStatus">'+(pr?('Você parou no <b>T'+pr.t+' E'+pr.e+'</b>'+total+'.')
@@ -302,10 +328,9 @@ function ajustarProg(campo,delta){
     if(_progLim.temporadas) _progT=Math.min(_progLim.temporadas,_progT);
   }else{
     _progE=Math.max(1,_progE+delta);
-    // total de episódios só limita quando é temporada única (senão é a soma)
-    if(_progLim.temporadas===1&&_progLim.episodios)
-      _progE=Math.min(_progLim.episodios,_progE);
   }
+  var maxEp=maxEpisodio(_progLim,_progT);
+  if(maxEp) _progE=Math.min(_progE,maxEp);
   document.getElementById('progT').textContent=_progT;
   document.getElementById('progE').textContent=_progE;
   document.getElementById('progBtnT').textContent=_progT;
@@ -326,6 +351,110 @@ function limparProgresso(){
   renderTudo();
   if(atualObjeto&&norm(atualObjeto.titulo_pt)===_progChave) abrirObjetoAtual(true);
   else if(atualId) abrirDetalhe(atualId,atualEhRec,true);
+}
+
+
+/* ---------- resenha pessoal (só neste aparelho) ---------- */
+function resenhas(){
+  try{return JSON.parse(localStorage.getItem('resenhas')||'{}');}catch(e){return {};}
+}
+function resenhaDe(titulo){return resenhas()[norm(titulo)]||'';}
+var _resenhaTitulo='';
+function resenhaHTML(t){
+  _resenhaTitulo=t.titulo_pt;
+  var texto=resenhaDe(t.titulo_pt);
+  return '<div class="resenhaBox"><b>Minha resenha</b>'
+    +'<div><small>Suas anotações sobre este título, guardadas só neste celular.</small></div>'
+    +'<textarea id="resenhaTexto" placeholder="O que você achou? Anote aqui...">'+esc(texto)+'</textarea>'
+    +'<button class="btn" onclick="salvarResenha()">Salvar minha resenha</button>'
+    +(texto?'<button class="btn btn2" onclick="apagarResenha()">Apagar resenha</button>':'')
+    +'</div>';
+}
+function salvarResenha(){
+  var el=document.getElementById('resenhaTexto'); if(!el) return;
+  var obj=resenhas(), texto=el.value.trim();
+  if(texto) obj[norm(_resenhaTitulo)]=texto; else delete obj[norm(_resenhaTitulo)];
+  try{localStorage.setItem('resenhas',JSON.stringify(obj));}catch(e){}
+  if(N) N.toast(texto?'Resenha salva neste aparelho.':'Resenha apagada.');
+  recarregarFicha();
+}
+function apagarResenha(){
+  var obj=resenhas(); delete obj[norm(_resenhaTitulo)];
+  try{localStorage.setItem('resenhas',JSON.stringify(obj));}catch(e){}
+  if(N) N.toast('Resenha apagada.');
+  recarregarFicha();
+}
+
+/* ---------- não quero assistir (escondidos, só neste aparelho) ---------- */
+function escondidos(){
+  try{return JSON.parse(localStorage.getItem('escondidos')||'{}');}catch(e){return {};}
+}
+function salvarEscondidos(obj){
+  try{localStorage.setItem('escondidos',JSON.stringify(obj));}catch(e){}
+}
+function estaEscondido(titulo){return !!escondidos()[norm(titulo)];}
+function esconderTitulo(titulo,tipo,ano){
+  var obj=escondidos();
+  obj[norm(titulo)]={titulo:titulo,tipo:tipo||'',ano:ano||''};
+  salvarEscondidos(obj); renderTudo(); show('inicio');
+  if(N) N.toast('Escondi do catálogo: '+titulo+'. Pra voltar, Configurações → Não quero assistir.');
+}
+function restaurarEscondido(chave){
+  var obj=escondidos(), item=obj[chave]; delete obj[chave];
+  salvarEscondidos(obj); renderTudo();
+  if(N) N.toast('Voltou pro catálogo: '+((item&&item.titulo)||chave));
+}
+function botaoEsconderHTML(t){
+  if(estaEscondido(t.titulo_pt))
+    return '<button class="btn btn2" onclick="restaurarEscondido(\''+norm(t.titulo_pt).replace(/'/g,"\\'")+'\');recarregarFicha()">Este título está escondido — restaurar pro catálogo</button>';
+  return '<button class="btn perigo" onclick="esconderTitulo(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\',\''+(t.tipo||'')+'\',\''+esc(t.ano||'')+'\')">Não quero assistir (esconder do catálogo)</button>';
+}
+function renderEscondidos(){
+  var caixa=document.getElementById('listaEscondidos'); if(!caixa) return;
+  var obj=escondidos(), chaves=Object.keys(obj);
+  caixa.innerHTML=chaves.length?chaves.map(function(k){
+    var item=obj[k];
+    return '<div class="watched"><span class="wt"><b>'+esc(item.titulo||k)+'</b>'
+      +'<small>'+(item.tipo==='serie'?'Série':item.tipo==='filme'?'Filme':'')
+      +(item.ano?' • '+esc(item.ano):'')+'</small></span>'
+      +'<button class="unmark" onclick="restaurarEscondido(\''+esc(k).replace(/'/g,"\\'")+'\')">Restaurar</button></div>';
+  }).join(''):'<p class="txt">Nenhum título escondido.</p>';
+}
+
+/* ---------- trailer ---------- */
+function assistirTrailer(titulo,ano){
+  var consulta=titulo+(ano?' '+ano:'')+' trailer oficial dublado legendado';
+  abrirUrl('https://www.youtube.com/results?search_query='+encodeURIComponent(consulta));
+}
+function botaoTrailerHTML(t){
+  return '<button class="btn btn2" onclick="assistirTrailer(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\',\''+esc(t.ano||'')+'\')">▶ Assistir trailer (YouTube)</button>';
+}
+
+/* ---------- tela inicial: sem já assisti/acabei, sem escondidos ---------- */
+function visivelInicio(t){
+  if(estaEscondido(t.titulo_pt)) return false;
+  var estado=estadoDe(t.titulo_pt,t.tipo);
+  return estado!=='acabei'&&estado!=='assistido';
+}
+function heroHTML(t,onclick){
+  var sub=(t.tipo==='serie'?'Série':'Filme')
+    +((t.generos||[]).length?' · '+esc(t.generos[0]):(t.ano?' · '+esc(t.ano):''));
+  return '<button class="hero" style="background:'+grad(t.titulo_pt)+'" onclick="'+onclick+'">'
+    +(t.poster_url?'<img src="'+esc(t.poster_url)+'" alt="" onerror="this.remove()">':'')
+    +'<span class="hgrad"></span><span class="hinfo"><span class="ht"><b>'+esc(t.titulo_pt)+'</b>'
+    +'<small>'+sub+'</small></span><span class="hbtn">Ver ficha</span></span></button>';
+}
+function continuarHTML(){
+  var acompanhando=assistidos().filter(function(k){return estados()[k]==='assistindo';});
+  if(!acompanhando.length) return '';
+  var k=acompanhando[0], achado=acharTitulo(k);
+  var nome=achado?achado.t.titulo_pt:tituloBonito(k);
+  var prog=progressoDe(nome);
+  var sub=nome+(prog?' — último episódio T'+prog.t+' E'+prog.e:'')
+    +(acompanhando.length>1?' • +'+(acompanhando.length-1)+' na biblioteca':'');
+  var onclick=achado?achado.onclick:'verAssistidos()';
+  return '<button class="continuar" onclick="'+onclick+'"><span class="play">▶</span>'
+    +'<span><b>Continuar assistindo</b><small>'+esc(sub)+'</small></span></button>';
 }
 
 /* ---------- catálogo: GitHub -> cache local -> embutido ---------- */
@@ -379,12 +508,12 @@ function prateleira(titulo, itens){
 }
 function renderTudo(){
   if(!catalogo) return;
-  var titulos=(catalogo.titulos||[]).filter(passaFiltro);
+  var titulos=(catalogo.titulos||[]).filter(passaFiltro).filter(visivelInicio);
   var html='';
   var minha=minhaLista().map(function(t,i){return {t:t,i:i};})
-    .filter(function(x){return passaFiltro(x.t);});
+    .filter(function(x){return passaFiltro(x.t)&&visivelInicio(x.t);});
   if(minha.length){
-    html+='<div class="shelf"><h3>📌 Minha lista</h3><div class="row">'
+    html+='<div class="shelf"><h3>Minha lista</h3><div class="row">'
       +minha.map(function(x){return cardObjetoHTML(x.t,"abrirObjeto("+x.i+",'minha')");}).join('')
       +'</div></div>';
   }
@@ -394,19 +523,22 @@ function renderTudo(){
       var t=titulos.filter(function(x){return norm(x.titulo_pt)===norm(e.titulo);})[0]
         ||{id:'ep-'+norm(e.titulo),titulo_pt:e.titulo,tipo:'serie',ano:'',duracao:e.episodio||'',poster_url:''};
       return t;});
-    html+=prateleira('🔔 Episódios novos', itens);
+    html+=prateleira('Episódios novos', itens);
   }
-  html+=prateleira('✨ Novidades da semana', titulos.slice(0,12));
-  if(filtroTipo!=='serie') html+=prateleira('🎬 Filmes dos seus salvos', titulos.filter(function(t){return t.tipo==='filme';}));
-  if(filtroTipo!=='filme') html+=prateleira('📺 Séries dos seus salvos', titulos.filter(function(t){return t.tipo==='serie';}));
+  var destaque=titulos.filter(function(t){return t.poster_url;})[0]||titulos[0];
+  if(destaque) html+=heroHTML(destaque,"abrirDetalhe('"+destaque.id+"',false)");
+  html+=continuarHTML();
+  html+=prateleira('Novidades pra você', titulos.slice(0,12));
+  if(filtroTipo!=='serie') html+=prateleira('Filmes dos seus salvos', titulos.filter(function(t){return t.tipo==='filme';}));
+  if(filtroTipo!=='filme') html+=prateleira('Séries dos seus salvos', titulos.filter(function(t){return t.tipo==='serie';}));
   if(!html) html='<p class="txt">Nada por aqui nesse filtro ainda.</p>';
   ['Drama','Comédia','Romance','Família','Fantasia','Animação','Histórico','Biografia'].forEach(function(g){
     var itens=titulos.filter(function(t){return (t.generos||[]).indexOf(g)>=0;});
-    if(itens.length>=2) html+=prateleira('🎞️ '+g, itens);
+    if(itens.length>=2) html+=prateleira(g, itens);
   });
   document.getElementById('prateleiras').innerHTML=html;
 
-  var recs=(catalogo.recomendacoes||[]).filter(function(t){return !jaAssisti(t.titulo_pt);});
+  var recs=(catalogo.recomendacoes||[]).filter(function(t){return !jaAssisti(t.titulo_pt)&&!estaEscondido(t.titulo_pt);});
   document.getElementById('recomendacoes').innerHTML=recs.map(function(t){
     return '<div class="rec"><button class="card" style="flex:none;width:100%" onclick="abrirDetalhe(\''+t.id+'\',true)">'
       +posterHTML(t)+'</button><div class="meta"><b>'+esc(t.titulo_pt)+'</b>'
@@ -421,6 +553,7 @@ function renderTudo(){
 
   var marcados=assistidos();
   var acompanhando=marcados.filter(function(k){return estados()[k]==='assistindo';}).length;
+  renderEscondidos();
   document.getElementById('assistidosInfo').textContent=marcados.length
     ? (acompanhando?acompanhando+' assistindo • ':'')+marcados.length+' título(s) na biblioteca'
     : 'Assistindo, séries que já acabei e filmes assistidos';
@@ -431,9 +564,11 @@ function buscar(q){
   if(!q){res.classList.add('hidden');prat.classList.remove('hidden');return;}
   var todos=(catalogo.titulos||[]).concat(catalogo.recomendacoes||[]);
   var achados=todos.filter(function(t){
+    if(estaEscondido(t.titulo_pt)) return false;
     return norm(t.titulo_pt).indexOf(q)>=0||norm(t.titulo_original).indexOf(q)>=0
       ||(t.generos||[]).some(function(g){return norm(g).indexOf(q)>=0;});});
   var daMinha=minhaLista().map(function(t,i){return {t:t,i:i};}).filter(function(x){
+    if(estaEscondido(x.t.titulo_pt)) return false;
     return norm(x.t.titulo_pt).indexOf(q)>=0||norm(x.t.titulo_original).indexOf(q)>=0;});
   prat.classList.add('hidden');res.classList.remove('hidden');
   var html='';
@@ -650,11 +785,14 @@ function abrirObjetoAtual(manter){
     +(t.sinopse?'<p>'+esc(t.sinopse)
       +(t.sinopse_idioma==='en'?'<br><small>(sinopse em inglês, da fonte)</small>':'')+'</p>':'')
     +onde
+    +botaoTrailerHTML(t)
     +'<button class="btn" onclick="procurarUnitv(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\')">▶ Procurar na UNITV</button>'
     +'<button class="btn '+(naLista?'on':'btn2')+'" onclick="toggleMinhaListaAtual()">'
     +(naLista?'📌 Na minha prateleira (toque pra tirar)':'📌 Adicionar à minha prateleira')+'</button>'
     +progressoHTML(t)
     +botoesEstadoHTML(t)
+    +resenhaHTML(t)
+    +botaoEsconderHTML(t)
     +(t.fonte_url?'<button class="btn btn2" onclick="abrirUrl(\''+esc(t.fonte_url)+'\')">🌐 Ver na fonte ('+esc(t.fonte)+')</button>':'');
   show('detalhe');
   if(t.tvmaze_id&&!t._temporadas){
@@ -662,7 +800,10 @@ function abrirObjetoAtual(manter){
                  bridgeFetch('https://api.tvmaze.com/shows/'+t.tvmaze_id+'/episodes')])
     .then(function(r){
       try{
-        var temporadas=JSON.parse(r[0]||'[]').filter(function(x){return x.premiereDate;}).length;
+        var listaTemp=JSON.parse(r[0]||'[]').filter(function(x){return x.premiereDate;});
+        var temporadas=listaTemp.length;
+        var porTemp=listaTemp.map(function(x){return x.episodeOrder||0;});
+        if(porTemp.some(function(n){return n>0;})) t.episodios_por_temporada=porTemp;
         var episodios=JSON.parse(r[1]||'[]').length;
         if(temporadas){
           t._temporadas=temporadas;
@@ -719,10 +860,13 @@ function abrirDetalhe(id, ehRec, manter){
     +(t.titulo_original&&norm(t.titulo_original)!==norm(t.titulo_pt)?'<br><small>Título original: '+esc(t.titulo_original)+'</small>':'')+'</p>'
     +(t.sinopse?'<p>'+esc(t.sinopse)+'</p>':'')
     +ondeAssistir(t)
+    +botaoTrailerHTML(t)
     +'<button class="btn" onclick="procurarUnitv(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\')">▶ Procurar na UNITV</button>'
     +reels
     +progressoHTML(t)
-    +botoesEstadoHTML(t);
+    +botoesEstadoHTML(t)
+    +resenhaHTML(t)
+    +botaoEsconderHTML(t);
   show('detalhe');
 }
 
@@ -861,6 +1005,9 @@ function linhaAssistido(k){
   var sub=rotulo+(t&&t.ano?' • '+esc(t.ano):'')
     +(prog?' • '+prog:'')
     +(achado?' • toque pra abrir a ficha':'');
+  var minhaResenha=resenhaDe(nome);
+  if(minhaResenha) sub+='</small><small class="resenhaTrecho">Minha resenha: “'
+    +esc(minhaResenha.length>90?minhaResenha.slice(0,90)+'…':minhaResenha)+'”';
   var abre=achado?' onclick="'+achado.onclick+'" style="cursor:pointer"':'';
   return '<div class="watched"'+abre+'>'+thumb
     +'<span class="wt"><b>'+esc(nome)+'</b><small>'+sub+'</small></span>'

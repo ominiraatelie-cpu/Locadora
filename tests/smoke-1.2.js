@@ -12,7 +12,7 @@ function grad(){return '#000';}
 const trecho = html.match(/var ACENTOS=[\s\S]*?function acharTitulo/)[0]
   .replace(/function acharTitulo$/, '');
 eval(trecho);
-eval(html.match(/function limitesSerie\(duracao\)\{[\s\S]*?\n\}/)[0]);
+eval(html.match(/function limitesSerie\(duracao,porTemporada\)\{[\s\S]*?\n\}/)[0]);
 
 const esperado = {
   'tipo irmas':'Tipo Irmãs','ghosts':'Ghosts','ferias frustradas':'Férias Frustradas',
@@ -34,7 +34,7 @@ console.assert(lim.temporadas === 0 && lim.episodios === 0, 'sem dado não inven
 for (const marca of ['filtroTudo','filtroFilmes','filtroSeries','definirFiltro',
     'progressoHTML','marcarProgresso','Último assistido: T','grupoAssistidos',
     'fontePequena','fonteNormal','fonteGrande','definirFonte','desmarcarAssistido',
-    'definirEstado','estadoDe','botoesEstadoHTML','nav-assistidos','📚 Biblioteca',
+    'definirEstado','estadoDe','botoesEstadoHTML','nav-assistidos','Biblioteca',
     '📺 Assistindo','✅ Séries que já acabei','🎬 Filmes assistidos'])
   console.assert(html.includes(marca), 'faltando no HTML:', marca);
 console.log('SMOKE 1.2 OK: nomes bonitos, tipos, limites de série, filtro/progresso/fonte presentes');

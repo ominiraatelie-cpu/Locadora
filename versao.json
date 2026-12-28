@@ -1,11 +1,11 @@
 {
   "app": "Locadora",
-  "versao": "1.2.0",
-  "codigo_versao": 4,
+  "versao": "1.3.0",
+  "codigo_versao": 5,
   "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.2.0.apk.b64",
-  "sha256": "a809cd2372c84156f31e558ccc3e6b4c71b171bbb68d8d66fdeb647ce1e45b83",
+  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.3.0.apk.b64",
+  "sha256": "81f1d24b09815302820d496a389ea8268d7f7342b1c085d44283ee635bbdc017",
   "tamanho": 79558,
-  "notas": "Atualizar de verdade (baixa e instala por cima), ícone sem bordas brancas, Biblioteca no menu principal (Assistindo com último episódio / Séries que já acabei / Filmes assistidos), filtro Filmes/Séries e tamanho da letra ajustável."
+  "notas": "Layout novo aprovado (fundo escuro, vinho e dourado, destaque e Continuar assistindo), resenha pessoal por título, Não quero assistir escondendo do catálogo, trailer na ficha, menu com letra maior, cartazes alinhados, já assisti fora da tela inicial e limite de episódio por temporada."
 }
