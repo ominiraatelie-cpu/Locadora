@@ -8,5 +8,5 @@ ok(/\.nav\{[^}]*position:fixed[^}]*background:#101013[^}]*z-index:50/.test(html)
 ok(/padding-top:92px/.test(html)&&/ajustarTopo/.test(html),'espaco reservado p/ cabecalho');
 ok(/padding-bottom:112px/.test(html),'espaco reservado p/ menu');
 ok(/LENGTH_SHORT/.test(java)&&/toastAtual\.cancel/.test(java),'toast curto e cancelavel');
-ok(/versionCode="6"/.test(man)&&/versionName="1.3.1"/.test(man),'versao 1.3.1/6');
+ok(parseInt((man.match(/versionCode="(\d+)"/)||[])[1],10)>=6,'versao 1.3.1/6 ou maior');
 console.log('smoke 1.3.1 OK');

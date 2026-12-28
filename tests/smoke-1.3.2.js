@@ -12,7 +12,7 @@ ok(/atualId=id; atualEhRec=ehRec; atualObjeto=null;/.test(html),'abrirDetalhe li
 ok(/function salvarResenha\(\)\{[\s\S]*?atualizarResenhaBox\(\);\n\}/.test(html),'salvarResenha nao recarrega a ficha');
 ok(!/function salvarResenha\(\)\{[^}]*recarregarFicha/.test(html),'salvarResenha sem recarregarFicha');
 ok(!/function apagarResenha\(\)\{[^}]*recarregarFicha/.test(html),'apagarResenha sem recarregarFicha');
-ok(/versionCode="7"/.test(man)&&/versionName="1.3.2"/.test(man),'versao 1.3.2/7');
+ok(parseInt((man.match(/versionCode="(\d+)"/)||[])[1],10)>=7,'versao 1.3.2/7 ou maior');
 // 1.3.1 sem regressão
 ok(!/position:sticky/.test(html),'sem sticky (1.3.1)');
 ok(/\.top\{[^}]*background:#0d0d0f[^}]*position:fixed/.test(html),'cabecalho fixo opaco (1.3.1)');

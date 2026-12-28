@@ -1,11 +1,11 @@
 {
   "app": "Locadora",
-  "versao": "1.3.2",
-  "codigo_versao": 7,
+  "versao": "1.3.3",
+  "codigo_versao": 8,
   "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.3.2.apk.b64",
-  "sha256": "9be3eeff2f5c332060035687967cb7ccd0abdef6bedbe01af610a035316fddd8",
+  "apk_b64_url": "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/atualizacoes/locadora-1.3.3.apk.b64",
+  "sha256": "7721681961fb97ae185393cac9c498e629a5d473aff1aad3cf70e6a756a43e66",
   "tamanho": 83654,
-  "notas": "Correcao: salvar a resenha nao abre mais outro titulo (ficha anterior ficava grudada); botoes da ficha mantem o mesmo titulo e a rolagem."
+  "notas": "Correcao: filme e serie nao se misturam mais na Biblioteca; tipo desconhecido vai pra Outros com botoes E filme/E serie, classificacao automatica melhorada e correcao manual na ficha."
 }

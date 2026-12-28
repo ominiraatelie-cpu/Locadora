@@ -216,11 +216,43 @@ function salvarEstados(obj){
   var json=JSON.stringify(obj);
   if(N&&N.setEstados) N.setEstados(json); else localStorage.setItem('estados',json);
 }
+/* tipo corrigido manualmente na ficha ("É filme / É série"), só no aparelho.
+   Vale pra Biblioteca e pros estados, por cima de catálogo/enriquecimento. */
+function tiposManuais(){
+  try{return JSON.parse(localStorage.getItem('tiposManuais')||'{}');}catch(e){return {};}
+}
+function tipoManualDe(titulo){return tiposManuais()[norm(titulo)]||'';}
+function tipoEfetivo(t){return tipoManualDe(t.titulo_pt)||t.tipo||'';}
+function definirTipoManual(titulo,tipo){
+  var k=norm(titulo), obj=tiposManuais(); obj[k]=tipo;
+  try{localStorage.setItem('tiposManuais',JSON.stringify(obj));}catch(e){}
+  // estado incompatível com o tipo novo é ajustado (assistindo fica)
+  var est=estados();
+  if(tipo==='serie'&&est[k]==='assistido'){est[k]='acabei';salvarEstados(est);}
+  if(tipo==='filme'&&est[k]==='acabei'){est[k]='assistido';salvarEstados(est);}
+  if(N) N.toast(tipo==='serie'?('📺 Marcado como série: '+titulo)
+    :('🎬 Marcado como filme: '+titulo));
+  if(telaAtual==='detalhe') recarregarFicha();
+  else if(telaAtual==='assistidos') verAssistidos();
+  else renderTudo();
+}
+function botoesTipoHTML(t){
+  var tipo=tipoEfetivo(t);
+  var tituloJs=esc(t.titulo_pt).replace(/'/g,"\\'");
+  return '<div class="txt" style="margin-top:14px">Isso é filme ou série? '
+    +'<button class="btn '+(tipo==='filme'?'on':'btn2')
+    +'" style="width:auto;display:inline-block;padding:8px 14px;margin:4px 4px 0 0"'
+    +' onclick="definirTipoManual(\''+tituloJs+'\',\'filme\')">🎬 É filme</button>'
+    +'<button class="btn '+(tipo==='serie'?'on':'btn2')
+    +'" style="width:auto;display:inline-block;padding:8px 14px;margin:4px 0 0"'
+    +' onclick="definirTipoManual(\''+tituloJs+'\',\'serie\')">📺 É série</button></div>';
+}
 function estadoDe(titulo,tipo){
   var k=norm(titulo);
   if(assistidos().indexOf(k)<0) return '';
   var e=estados()[k];
   if(e==='assistindo'||e==='acabei'||e==='assistido') return e;
+  tipo=tipoManualDe(titulo)||tipo;
   return tipo==='serie'?'acabei':'assistido';
 }
 function recarregarFicha(){
@@ -249,7 +281,7 @@ function botoesEstadoHTML(t){
   var estado=estadoDe(t.titulo_pt,t.tipo);
   var tituloJs=esc(t.titulo_pt).replace(/'/g,"\\'");
   var html='';
-  if(t.tipo==='serie'){
+  if(tipoEfetivo(t)==='serie'){
     html+='<button class="btn '+(estado==='assistindo'?'on':'btn2')
       +'" onclick="definirEstado(\''+tituloJs+'\',\'assistindo\')">📺 Assistindo (tô acompanhando)</button>'
       +'<button class="btn '+(estado==='acabei'?'on':'btn2')
@@ -302,7 +334,7 @@ function maxEpisodio(lim,temporada){
 }
 var _progChave='',_progTitulo='',_progT=1,_progE=1,_progLim={temporadas:0,episodios:0};
 function progressoHTML(t){
-  if(t.tipo!=='serie') return '';
+  if(tipoEfetivo(t)!=='serie') return '';
   var pr=progressoDe(t.titulo_pt);
   _progChave=norm(t.titulo_pt); _progTitulo=t.titulo_pt;
   _progLim=limitesSerie(t.duracao,t.episodios_por_temporada);
@@ -786,7 +818,7 @@ function abrirObjetoAtual(manter){
   document.getElementById('scr-detalhe').innerHTML=
     '<button class="back" onclick="show(detalheOrigem)">← voltar</button>'
     +big
-    +'<p><b>'+(t.tipo==='serie'?'Série':'Filme')+(t.ano?' • '+esc(t.ano):'')
+    +'<p><b>'+(tipoEfetivo(t)==='serie'?'Série':'Filme')+(t.ano?' • '+esc(t.ano):'')
     +'<span id="duracaoExtra">'+(t.duracao?' • '+esc(t.duracao):'')+'</span>'
     +((t.generos||[]).length?' • '+esc(t.generos.join(', ')):'')+'</b>'
     +(t.fonte?'<br><small>Fonte: '+esc(t.fonte)+'</small>':'')+'</p>'
@@ -799,6 +831,7 @@ function abrirObjetoAtual(manter){
     +(naLista?'📌 Na minha prateleira (toque pra tirar)':'📌 Adicionar à minha prateleira')+'</button>'
     +progressoHTML(t)
     +botoesEstadoHTML(t)
+    +botoesTipoHTML(t)
     +resenhaHTML(t)
     +botaoEsconderHTML(t)
     +(t.fonte_url?'<button class="btn btn2" onclick="abrirUrl(\''+esc(t.fonte_url)+'\')">🌐 Ver na fonte ('+esc(t.fonte)+')</button>':'');
@@ -865,7 +898,7 @@ function abrirDetalhe(id, ehRec, manter){
   document.getElementById('scr-detalhe').innerHTML=
     '<button class="back" onclick="show(detalheOrigem)">← voltar pra prateleira</button>'
     +big
-    +'<p><b>'+(t.tipo==='serie'?'Série':'Filme')+(t.ano?' • '+esc(t.ano):'')+(t.duracao?' • '+esc(t.duracao):'')
+    +'<p><b>'+(tipoEfetivo(t)==='serie'?'Série':'Filme')+(t.ano?' • '+esc(t.ano):'')+(t.duracao?' • '+esc(t.duracao):'')
     +((t.generos||[]).length?' • '+esc(t.generos.join(', ')):'')+'</b>'
     +(t.titulo_original&&norm(t.titulo_original)!==norm(t.titulo_pt)?'<br><small>Título original: '+esc(t.titulo_original)+'</small>':'')+'</p>'
     +(t.sinopse?'<p>'+esc(t.sinopse)+'</p>':'')
@@ -875,6 +908,7 @@ function abrirDetalhe(id, ehRec, manter){
     +reels
     +progressoHTML(t)
     +botoesEstadoHTML(t)
+    +botoesTipoHTML(t)
     +resenhaHTML(t)
     +botaoEsconderHTML(t);
   show('detalhe',manter);
@@ -961,12 +995,26 @@ function abrirMetaBiblioteca(chave){
   var meta=metaBiblioteca()[chave]; if(!meta) return;
   atualObjeto=meta; atualId=null; detalheOrigem=telaAtual; abrirObjetoAtual(false);
 }
+/* Escolhe o resultado certo pro título da biblioteca: título exato, ou
+   resultado cuja sinopse cita o título em português (ex.: série com nome
+   original em inglês, citada como "(Os Originais, no Brasil...)" na
+   Wikipédia). Sem casamento confiável, não classifica — nada inventado. */
+function escolherMeta(achados,chave){
+  var exato=achados.filter(function(t){
+    return norm(t.titulo_pt)===chave||norm(t.titulo_original)===chave;})[0];
+  if(exato) return exato;
+  return achados.filter(function(t){
+    return t.sinopse_idioma==='pt'&&norm(t.sinopse).indexOf(chave)>=0;})[0]||null;
+}
 var _enriquecendo=false;
 function enriquecerBiblioteca(){
   if(_enriquecendo) return;
   var meta=metaBiblioteca();
   var faltam=assistidos().filter(function(k){
-    return !acharTitulo(k)&&!(meta[k]&&meta[k].tentou);});
+    // tentou na lógica antiga (sem tentouV) tenta de novo com a nova;
+    // quem já tem tipo manual não precisa de enriquecimento pra classificar
+    return !acharTitulo(k)&&!tipoManualDe(k)
+      &&!(meta[k]&&meta[k].tentou&&meta[k].tentouV>=2);});
   if(!faltam.length) return;
   _enriquecendo=true;
   var mudou=false;
@@ -989,12 +1037,20 @@ function enriquecerBiblioteca(){
     ]).then(function(r){
       var achados=juntarResultados([parseTVMaze(r[0]),parseWiki(r[1]),
         parseITunes(r[2],'filme'),parseITunes(r[3],'serie')],nome);
-      var exato=achados.filter(function(t){
-        return norm(t.titulo_pt)===chave||norm(t.titulo_original)===chave;})[0];
-      if(exato){meta[chave]=exato; mudou=true;}
-      else meta[chave]={tentou:true};
+      var escolhido=escolherMeta(achados,chave);
+      if(escolhido){
+        // mantém o nome em português que ela conhece; tipo/pôster vêm da fonte
+        meta[chave]={id:escolhido.id,fonte:escolhido.fonte,fonte_url:escolhido.fonte_url,
+          tvmaze_id:escolhido.tvmaze_id,titulo_pt:nome,
+          titulo_original:escolhido.titulo_original||escolhido.titulo_pt,
+          tipo:escolhido.tipo,ano:escolhido.ano,duracao:escolhido.duracao,
+          generos:escolhido.generos,sinopse:escolhido.sinopse,
+          sinopse_idioma:escolhido.sinopse_idioma,poster_url:escolhido.poster_url,
+          streaming_br:null,origem:'internet'};
+        mudou=true;
+      }else meta[chave]={tentou:true,tentouV:2};
       proximo();
-    }).catch(function(){meta[chave]={tentou:true}; proximo();});
+    }).catch(function(){meta[chave]={tentou:true,tentouV:2}; proximo();});
   }
   proximo();
 }
@@ -1011,8 +1067,11 @@ function linhaAssistido(k){
     ? '<span class="thumb" style="background:'+grad(nome)+'"><img src="'+esc(t.poster_url)+'" alt="" loading="lazy" onerror="this.remove()"></span>'
     : '<span class="thumb" style="background:'+grad(nome)+'"><span>'+esc(nome)+'</span></span>';
   var prog=textoProgresso(nome);
+  var tipo=tipoManualDe(k)||(t?t.tipo:'');
   var estado=estadoDe(nome,t?t.tipo:'');
-  var rotulo=estado==='assistindo'?'📺 Assistindo':estado==='acabei'?'✅ Já acabei':'🎬 Assistido';
+  var rotulo=estado==='assistindo'?'📺 Assistindo'
+    :tipo==='serie'?'✅ Já acabei'
+    :tipo==='filme'?'🎬 Assistido':'✓ Assistido';
   var sub=rotulo+(t&&t.ano?' • '+esc(t.ano):'')
     +(prog?' • '+prog:'')
     +(achado?' • toque pra abrir a ficha':'');
@@ -1020,8 +1079,11 @@ function linhaAssistido(k){
   if(minhaResenha) sub+='</small><small class="resenhaTrecho">Minha resenha: “'
     +esc(minhaResenha.length>90?minhaResenha.slice(0,90)+'…':minhaResenha)+'”';
   var abre=achado?' onclick="'+achado.onclick+'" style="cursor:pointer"':'';
+  var corrigir=tipo?'':'<span style="display:block;margin-top:6px">'
+    +'<button class="unmark" onclick="event.stopPropagation();definirTipoManual(\''+esc(nome).replace(/'/g,"\\'")+'\',\'filme\')">🎬 É filme</button> '
+    +'<button class="unmark" onclick="event.stopPropagation();definirTipoManual(\''+esc(nome).replace(/'/g,"\\'")+'\',\'serie\')">📺 É série</button></span>';
   return '<div class="watched"'+abre+'>'+thumb
-    +'<span class="wt"><b>'+esc(nome)+'</b><small>'+sub+'</small></span>'
+    +'<span class="wt"><b>'+esc(nome)+'</b><small>'+sub+'</small>'+corrigir+'</span>'
     +'<button class="unmark" onclick="event.stopPropagation();desmarcarAssistido(\''+esc(k).replace(/'/g,"\\'")+'\')">Tirar</button></div>';
 }
 function verAssistidos(){
@@ -1034,12 +1096,13 @@ function verAssistidos(){
   var grupos={assistindo:[],acabei:[],filme:[],outro:[]};
   lista.forEach(function(k){
     var achado=acharTitulo(k);
-    var tipo=achado?achado.t.tipo:'';
-    var estado=estadoDe(achado?achado.t.titulo_pt:tituloBonito(k),tipo);
+    var tipo=tipoManualDe(k)||(achado?achado.t.tipo:'');
+    var estado=estadoDe(achado?achado.t.titulo_pt:tituloBonito(k),achado?achado.t.tipo:'');
     if(estado==='assistindo') grupos.assistindo.push(k);
-    else if(tipo==='serie'||estado==='acabei') grupos.acabei.push(k);
-    else if(tipo==='filme'||estado==='assistido') grupos.filme.push(k);
-    else grupos.outro.push(k);
+    else if(tipo==='serie') grupos.acabei.push(k);
+    else if(tipo==='filme') grupos.filme.push(k);
+    else if(estado==='acabei') grupos.acabei.push(k);
+    else grupos.outro.push(k); // tipo desconhecido não vira filme por padrão
   });
   var html='';
   if(grupos.assistindo.length)
@@ -1052,7 +1115,7 @@ function verAssistidos(){
     html+='<h4 class="grupoAssistidos">🎬 Filmes assistidos ('+grupos.filme.length+')</h4>'
       +grupos.filme.map(linhaAssistido).join('');
   if(grupos.outro.length)
-    html+='<h4 class="grupoAssistidos">✓ Outros ('+grupos.outro.length+')</h4>'
+    html+='<h4 class="grupoAssistidos">✓ Outros — é filme ou série? ('+grupos.outro.length+')</h4>'
       +grupos.outro.map(linhaAssistido).join('');
   document.getElementById('listaAssistidos').innerHTML=html;
   show('assistidos');
