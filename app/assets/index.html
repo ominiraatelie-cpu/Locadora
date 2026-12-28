@@ -186,6 +186,12 @@ function renderTudo(){
   if(!catalogo) return;
   var titulos=catalogo.titulos||[];
   var html='';
+  var minha=minhaLista();
+  if(minha.length){
+    html+='<div class="shelf"><h3>📌 Minha lista</h3><div class="row">'
+      +minha.map(function(t,i){return cardObjetoHTML(t,"abrirObjeto("+i+",'minha')");}).join('')
+      +'</div></div>';
+  }
   var eps=catalogo.episodios_novos||[];
   if(eps.length){
     var itens=eps.map(function(e){
@@ -219,17 +225,264 @@ function renderTudo(){
 }
 function buscar(q){
   var res=document.getElementById('resultados'), prat=document.getElementById('prateleiras');
-  q=norm(q.trim());
+  var consulta=q.trim(); q=norm(consulta);
   if(!q){res.classList.add('hidden');prat.classList.remove('hidden');return;}
   var todos=(catalogo.titulos||[]).concat(catalogo.recomendacoes||[]);
   var achados=todos.filter(function(t){
     return norm(t.titulo_pt).indexOf(q)>=0||norm(t.titulo_original).indexOf(q)>=0
       ||(t.generos||[]).some(function(g){return norm(g).indexOf(q)>=0;});});
+  var daMinha=minhaLista().map(function(t,i){return {t:t,i:i};}).filter(function(x){
+    return norm(x.t.titulo_pt).indexOf(q)>=0||norm(x.t.titulo_original).indexOf(q)>=0;});
   prat.classList.add('hidden');res.classList.remove('hidden');
-  res.innerHTML=achados.length
-    ? '<div class="grid">'+achados.map(function(t){
-        return cardHTML(t,(catalogo.recomendacoes||[]).indexOf(t)>=0);}).join('')+'</div>'
-    : '<p class="txt">Não achei “'+esc(q)+'” nas prateleiras. Tenta outro título ou gênero.</p>';
+  var html='';
+  if(achados.length||daMinha.length){
+    html+='<div class="grid">'
+      +daMinha.map(function(x){return cardObjetoHTML(x.t,"abrirObjeto("+x.i+",'minha')");}).join('')
+      +achados.map(function(t){
+        return cardHTML(t,(catalogo.recomendacoes||[]).indexOf(t)>=0);}).join('')
+      +'</div>';
+  }else{
+    html+='<p class="txt">Não achei “'+esc(consulta)+'” nas prateleiras.</p>';
+  }
+  html+='<button class="btn" onclick="buscarInternet(\''+esc(consulta).replace(/'/g,"\\'")+'\')">'
+    +'🌐 Procurar “'+esc(consulta)+'” na internet</button>'
+    +'<div id="internet"></div>';
+  res.innerHTML=html;
+}
+
+/* ---------- minha lista (quero assistir, persistente) ---------- */
+function minhaLista(){
+  try{var raw=N?N.getMinhaLista():(localStorage.getItem('minhaLista')||'[]');
+    return JSON.parse(raw||'[]');}catch(e){return [];}
+}
+function salvarMinhaLista(lista){
+  var json=JSON.stringify(lista);
+  if(N&&N.setMinhaLista) N.setMinhaLista(json); else localStorage.setItem('minhaLista',json);
+}
+function naMinhaLista(t){
+  return minhaLista().some(function(x){return norm(x.titulo_pt)===norm(t.titulo_pt)
+    && String(x.ano||'')===String(t.ano||'');});
+}
+function toggleMinhaListaAtual(){
+  if(!atualObjeto) return;
+  var lista=minhaLista();
+  if(naMinhaLista(atualObjeto)){
+    lista=lista.filter(function(x){return !(norm(x.titulo_pt)===norm(atualObjeto.titulo_pt)
+      && String(x.ano||'')===String(atualObjeto.ano||''));});
+    if(N) N.toast('Tirei da sua prateleira.');
+  }else{
+    lista.unshift(atualObjeto);
+    if(N) N.toast('Adicionei à sua prateleira 📌');
+  }
+  salvarMinhaLista(lista); renderTudo(); abrirObjetoAtual(true);
+}
+
+/*PURE-START*/
+var GENEROS_PT={Drama:'Drama',Thriller:'Suspense',Espionage:'Espionagem',Comedy:'Comédia',
+  Romance:'Romance',Action:'Ação',Adventure:'Aventura',Horror:'Terror',Crime:'Crime',
+  Mystery:'Mistério',Fantasy:'Fantasia',Animation:'Animação',Family:'Família',
+  'Science-Fiction':'Ficção científica',History:'Histórico',War:'Guerra',Western:'Faroeste',
+  Music:'Música',Documentary:'Documentário',Children:'Infantil',Supernatural:'Sobrenatural'};
+function traduzGeneros(gs){return (gs||[]).map(function(g){return GENEROS_PT[g]||g;});}
+function semTags(html){return (html||'').replace(/<[^>]+>/g,'').trim();}
+function parseTVMaze(json){
+  var dados; try{dados=JSON.parse(json);}catch(e){return [];}
+  if(!Array.isArray(dados)) return [];
+  return dados.slice(0,8).map(function(item){
+    var sh=item.show||{};
+    return {id:'tvmaze-'+sh.id,fonte:'TVmaze',fonte_url:sh.url||'',tvmaze_id:sh.id,
+      titulo_pt:sh.name||'',titulo_original:sh.name||'',tipo:'serie',
+      ano:sh.premiered?parseInt(sh.premiered.slice(0,4),10):'',
+      duracao:sh.averageRuntime?('episódios de ~'+sh.averageRuntime+' min'):'',
+      generos:traduzGeneros(sh.genres),sinopse:semTags(sh.summary),
+      sinopse_idioma:'en',poster_url:(sh.image&&sh.image.medium)||'',
+      streaming_br:null,origem:'internet'};
+  }).filter(function(t){return t.titulo_pt;});
+}
+function parseWiki(json){
+  var dados; try{dados=JSON.parse(json);}catch(e){return [];}
+  var pages=(dados.query&&dados.query.pages)||{};
+  return Object.keys(pages).map(function(k){return pages[k];})
+    .sort(function(a,b){return (a.index||99)-(b.index||99);})
+    .filter(function(pg){
+      var desc=norm(pg.description||'');
+      return /^(filme|serie|minisserie|novela|curta-metragem|telesserie)/.test(desc)
+        || /\b(filme|serie|minisserie) de (19|20)\d{2}\b/.test(desc);})
+    .slice(0,6).map(function(pg){
+      var desc=pg.description||'', extrato=pg.extract||'';
+      var anoM=desc.match(/\b(19|20)\d{2}\b/);
+      var titulo=pg.title.replace(/\s*\((filme|série|minissérie|novela)[^)]*\)\s*$/i,'');
+      return {id:'wiki-'+pg.pageid,fonte:'Wikipédia',fonte_url:'https://pt.wikipedia.org/wiki/'
+        +encodeURIComponent(pg.title.replace(/ /g,'_')),
+        titulo_pt:titulo,titulo_original:titulo,
+        tipo:/filme|curta/.test(norm(desc+' '+extrato.slice(0,120)))?'filme':'serie',
+        ano:anoM?parseInt(anoM[0],10):'',duracao:'',generos:[],
+        sinopse:extrato,sinopse_idioma:'pt',
+        poster_url:(pg.thumbnail&&pg.thumbnail.source)||'',
+        streaming_br:null,origem:'internet'};
+    });
+}
+function parseITunes(json,tipo){
+  var dados; try{dados=JSON.parse(json);}catch(e){return [];}
+  return (dados.results||[]).slice(0,6).map(function(r){
+    var titulo=r.trackName||r.collectionName||'';
+    return {id:'itunes-'+(r.trackId||r.collectionId||norm(titulo)),fonte:'Apple/iTunes',
+      fonte_url:r.trackViewUrl||r.collectionViewUrl||'',
+      titulo_pt:titulo,titulo_original:titulo,tipo:tipo,
+      ano:r.releaseDate?parseInt(r.releaseDate.slice(0,4),10):'',
+      duracao:r.trackTimeMillis?Math.round(r.trackTimeMillis/60000)+' min':'',
+      generos:r.primaryGenreName?traduzGeneros([r.primaryGenreName]):[],
+      sinopse:r.longDescription||r.description||'',sinopse_idioma:'en',
+      poster_url:(r.artworkUrl100||'').replace('100x100','600x600'),
+      streaming_br:null,origem:'internet'};
+  }).filter(function(t){return t.titulo_pt;});
+}
+function juntarResultados(listas,consulta){
+  var vistos={},saida=[];
+  listas.forEach(function(lista){lista.forEach(function(t){
+    var chave=norm(t.titulo_pt)+'|'+(t.ano||'');
+    var existente=vistos[chave];
+    if(!existente&&!t.ano){
+      // fonte sem ano (ex.: Wikipédia) completa o primeiro título igual
+      existente=saida.filter(function(x){return norm(x.titulo_pt)===norm(t.titulo_pt);})[0];
+    }
+    if(existente){
+      // completa a ficha com o que a outra fonte tiver (ex.: sinopse em português)
+      if(t.sinopse_idioma==='pt'&&existente.sinopse_idioma!=='pt'){
+        existente.sinopse=t.sinopse;existente.sinopse_idioma='pt';}
+      if(!existente.poster_url&&t.poster_url) existente.poster_url=t.poster_url;
+      if(!(existente.generos||[]).length&&(t.generos||[]).length) existente.generos=t.generos;
+      return;
+    }
+    vistos[chave]=t;saida.push(t);
+  });});
+  var q=norm(consulta);
+  saida=saida.map(function(t,i){return {t:t,i:i};}).sort(function(a,b){
+    var ea=norm(a.t.titulo_pt)===q?0:1, eb=norm(b.t.titulo_pt)===q?0:1;
+    if(ea!==eb) return ea-eb;
+    return a.i-b.i;}).map(function(x){return x.t;});
+  return saida.slice(0,12);
+}
+/*PURE-END*/
+
+/* ---------- busca na internet (APIs gratuitas, sem chave) ---------- */
+var _fetchSeq=0,_fetchPendentes={};
+window.onFetchResult=function(id,ok,texto){
+  var p=_fetchPendentes[id]; if(!p) return; delete _fetchPendentes[id];
+  p(ok?texto:'');
+};
+function bridgeFetch(url){
+  return new Promise(function(resolve){
+    if(N&&N.buscarUrl){
+      var id='f'+(++_fetchSeq);
+      _fetchPendentes[id]=resolve;
+      setTimeout(function(){ if(_fetchPendentes[id]){delete _fetchPendentes[id];resolve('');} },25000);
+      N.buscarUrl(url,id);
+    }else{
+      fetch(url).then(function(r){return r.text();}).then(resolve).catch(function(){resolve('');});
+    }
+  });
+}
+var _internetResultados=[];
+function buscarInternet(consulta){
+  var caixa=document.getElementById('internet');
+  if(!caixa) return;
+  caixa.innerHTML='<p class="txt">Procurando “'+esc(consulta)+'” na internet… 🌐</p>';
+  var q=encodeURIComponent(consulta);
+  Promise.all([
+    bridgeFetch('https://api.tvmaze.com/search/shows?q='+q),
+    bridgeFetch('https://pt.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='
+      +q+'&gsrlimit=6&prop=pageimages%7Cextracts%7Cdescription&exintro=1&explaintext=1'
+      +'&exchars=700&pithumbsize=400&format=json'),
+    bridgeFetch('https://itunes.apple.com/search?term='+q+'&media=movie&country=BR&limit=6'),
+    bridgeFetch('https://itunes.apple.com/search?term='+q+'&media=tvShow&country=BR&limit=6')
+  ]).then(function(respostas){
+    if(!respostas.some(function(r){return r;})){
+      caixa.innerHTML='<p class="txt">Não consegui procurar agora — parece que está sem internet. '
+        +'Confere a conexão e tenta de novo.</p>';return;
+    }
+    _internetResultados=juntarResultados([
+      parseTVMaze(respostas[0]),parseWiki(respostas[1]),
+      parseITunes(respostas[2],'filme'),parseITunes(respostas[3],'serie')],consulta);
+    if(!_internetResultados.length){
+      caixa.innerHTML='<p class="txt">Não achei “'+esc(consulta)+'” na internet também. '
+        +'Confere a grafia do título e tenta de novo.</p>';return;
+    }
+    caixa.innerHTML='<h3 style="color:#ffd76a;margin:16px 0 4px">🌐 Na internet</h3>'
+      +'<div class="grid">'+_internetResultados.map(function(t,i){
+        return cardObjetoHTML(t,"abrirObjeto("+i+",'internet')");}).join('')+'</div>'
+      +'<p class="status">Fontes: TVmaze, Wikipédia e Apple/iTunes. Toque num título pra ver a ficha '
+      +'e adicionar à sua prateleira.</p>';
+  });
+}
+function cardObjetoHTML(t,onclick){
+  return '<button class="card" onclick="'+onclick+'">'+posterHTML(t)
+    +'<div class="meta"><b>'+esc(t.titulo_pt)+'</b>'+esc(t.ano||'')+' • '
+    +(t.tipo==='serie'?'série':'filme')+(t.duracao?' • '+esc(t.duracao):'')+'</div></button>';
+}
+var atualObjeto=null;
+function abrirObjeto(i,origem){
+  atualObjeto=(origem==='minha'?minhaLista():_internetResultados)[i];
+  if(!atualObjeto) return;
+  detalheOrigem=telaAtual;
+  abrirObjetoAtual(false);
+}
+function abrirObjetoAtual(manter){
+  var t=atualObjeto; if(!t) return;
+  var visto=jaAssisti(t.titulo_pt), naLista=naMinhaLista(t);
+  var big=t.poster_url
+    ? '<div class="big" style="background:'+grad(t.titulo_pt)+'"><img src="'+esc(t.poster_url)+'" alt="" onerror="this.remove()"><span>'+esc(t.titulo_pt)+'</span></div>'
+    : '<div class="big" style="background:'+grad(t.titulo_pt)+'"><span>'+esc(t.titulo_pt)+'</span></div>';
+  var onde=t.streaming_br?ondeAssistir(t)
+    :'<p><b>Onde assistir no Brasil:</b><br>Não tenho essa informação confirmada pra este título. '
+     +'Vale procurar na UNITV ou conferir no JustWatch.</p>'
+     +'<button class="btn btn2" onclick="abrirUrl(\'https://www.justwatch.com/br/busca?q='
+     +encodeURIComponent(t.titulo_pt)+'\')">🔎 Conferir no JustWatch</button>';
+  document.getElementById('scr-detalhe').innerHTML=
+    '<button class="back" onclick="show(detalheOrigem)">← voltar</button>'
+    +big
+    +'<p><b>'+(t.tipo==='serie'?'Série':'Filme')+(t.ano?' • '+esc(t.ano):'')
+    +'<span id="duracaoExtra">'+(t.duracao?' • '+esc(t.duracao):'')+'</span>'
+    +((t.generos||[]).length?' • '+esc(t.generos.join(', ')):'')+'</b>'
+    +(t.fonte?'<br><small>Fonte: '+esc(t.fonte)+'</small>':'')+'</p>'
+    +(t.sinopse?'<p>'+esc(t.sinopse)
+      +(t.sinopse_idioma==='en'?'<br><small>(sinopse em inglês, da fonte)</small>':'')+'</p>':'')
+    +onde
+    +'<button class="btn" onclick="procurarUnitv(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\')">▶ Procurar na UNITV</button>'
+    +'<button class="btn '+(naLista?'on':'btn2')+'" onclick="toggleMinhaListaAtual()">'
+    +(naLista?'📌 Na minha prateleira (toque pra tirar)':'📌 Adicionar à minha prateleira')+'</button>'
+    +'<button class="btn '+(visto?'on':'btn2')+'" onclick="toggleAssistidoObjeto()">'
+    +(visto?'✓ Já assisti (toque pra desmarcar)':'✓ Já assisti')+'</button>'
+    +(t.fonte_url?'<button class="btn btn2" onclick="abrirUrl(\''+esc(t.fonte_url)+'\')">🌐 Ver na fonte ('+esc(t.fonte)+')</button>':'');
+  show('detalhe');
+  if(t.tvmaze_id&&!t._temporadas){
+    Promise.all([bridgeFetch('https://api.tvmaze.com/shows/'+t.tvmaze_id+'/seasons'),
+                 bridgeFetch('https://api.tvmaze.com/shows/'+t.tvmaze_id+'/episodes')])
+    .then(function(r){
+      try{
+        var temporadas=JSON.parse(r[0]||'[]').filter(function(x){return x.premiereDate;}).length;
+        var episodios=JSON.parse(r[1]||'[]').length;
+        if(temporadas){
+          t._temporadas=temporadas;
+          t.duracao=temporadas+(temporadas>1?' temporadas':' temporada')
+            +(episodios?' • '+episodios+' episódios':'');
+          var el=document.getElementById('duracaoExtra');
+          if(el&&atualObjeto===t) el.textContent=' • '+t.duracao;
+          if(naMinhaLista(t)){
+            var lista=minhaLista().map(function(x){
+              return norm(x.titulo_pt)===norm(t.titulo_pt)?t:x;});
+            salvarMinhaLista(lista);
+          }
+        }
+      }catch(e){}
+    });
+  }
+}
+function toggleAssistidoObjeto(){
+  if(!atualObjeto) return;
+  var lista=assistidos(),k=norm(atualObjeto.titulo_pt),i=lista.indexOf(k);
+  if(i>=0) lista.splice(i,1); else lista.push(k);
+  salvarAssistidos(lista); renderTudo(); abrirObjetoAtual(true);
 }
 
 /* ---------- ficha ---------- */
