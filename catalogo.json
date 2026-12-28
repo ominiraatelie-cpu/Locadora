@@ -46,7 +46,11 @@
    "episodios_por_temporada": [
     6,
     6
-   ]
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://www.TVmaze.com/shows/2285/the-night-manager/episodeguide",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "amarracao-do-amor",
@@ -156,7 +160,15 @@
      "username": "cenasatipicas"
     }
    ],
-   "evidencia": "legenda: filmes como “Matki Pinguinów – As Mães dos Pinguins”"
+   "evidencia": "legenda: filmes como “Matki Pinguinów – As Mães dos Pinguins”",
+   "episodios_por_temporada": [
+    6,
+    6
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://watchwithvpn.com/tv-shows/the-mothers-of-penguins",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "besouro",
@@ -232,7 +244,11 @@
     8,
     8,
     8
-   ]
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://en.wikipedia.org/wiki/Bridgerton",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "cafundo",
@@ -365,7 +381,14 @@
      "username": "tarot_jatahy"
     }
    ],
-   "evidencia": "transcript na lista '13 filmes': 'A escrava Anastácia'"
+   "evidencia": "transcript na lista '13 filmes': 'A escrava Anastácia'",
+   "episodios_por_temporada": [
+    4
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://pt.wikipedia.org/wiki/Escrava_Anast%C3%A1cia_(miniss%C3%A9rie)",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "eternidade",
@@ -763,7 +786,14 @@
      "username": "dicas_pra_maratonar"
     }
    ],
-   "evidencia": "Parceiras no Crime (Ride or Die) é a nova série de comédia e ação do Prime Video"
+   "evidencia": "Parceiras no Crime (Ride or Die) é a nova série de comédia e ação do Prime Video",
+   "episodios_por_temporada": [
+    8
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://en.wikipedia.org/wiki/Ride_or_Die_(2026_TV_series)",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "piper-descobrindo-o-mundo",
@@ -904,7 +934,11 @@
    "episodios_por_temporada": [
     6,
     6
-   ]
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://www.tvmaze.com/shows/53686/schmigadoon/episodeguide",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "sonic-3-o-filme",
@@ -1014,7 +1048,14 @@
      "username": "samyracine"
     }
    ],
-   "evidencia": "legenda: 'UM AMOR NO PARAÍSO ... 1 temporada — 12 episódios'"
+   "evidencia": "legenda: 'UM AMOR NO PARAÍSO ... 1 temporada — 12 episódios'",
+   "episodios_por_temporada": [
+    12
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://www.tvmaze.com/shows/83435/heavenly-ever-after",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "washington-black",
@@ -1050,7 +1091,14 @@
      "username": "emilebrito"
     }
    ],
-   "evidencia": "A série “Washington Black” (da Disney+)"
+   "evidencia": "A série “Washington Black” (da Disney+)",
+   "episodios_por_temporada": [
+    8
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://www.tvmaze.com/shows/58213/washington-black",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "aguas-profundas",
@@ -1365,7 +1413,14 @@
     ],
     "checado_em": "2026-12-26"
    },
-   "por_que": "Porque você salvou Bridgerton e séries de época com protagonismo negro e diversidade."
+   "por_que": "Porque você salvou Bridgerton e séries de época com protagonismo negro e diversidade.",
+   "episodios_por_temporada": [
+    6
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://tvdocket.com/shows/queen-charlotte-a-bridgerton-story/",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "pousando-no-amor",
@@ -1394,7 +1449,14 @@
     ],
     "checado_em": "2026-12-26"
    },
-   "por_que": "Porque você salvou um dorama coreano de romance, Um Amor no Paraíso, e vários romances de relacionamento."
+   "por_que": "Porque você salvou um dorama coreano de romance, Um Amor no Paraíso, e vários romances de relacionamento.",
+   "episodios_por_temporada": [
+    16
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://episodeorbit.com/show/42756/crash-landing-on-you/episodes/",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "uma-advogada-extraordinaria",
@@ -1423,7 +1485,14 @@
     ],
     "checado_em": "2026-12-26"
    },
-   "por_que": "Porque você salvou histórias de inclusão e autismo, como os curtas da Pixar e As Mães dos Pinguins."
+   "por_que": "Porque você salvou histórias de inclusão e autismo, como os curtas da Pixar e As Mães dos Pinguins.",
+   "episodios_por_temporada": [
+    16
+   ],
+   "episodios_por_temporada_fonte": {
+    "fonte": "https://www.tvmaze.com/shows/62357/extraordinary-attorney-woo",
+    "checado_em": "2026-12-28"
+   }
   },
   {
    "id": "viva-a-vida-e-uma-festa",
