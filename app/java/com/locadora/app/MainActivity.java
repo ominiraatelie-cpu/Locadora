@@ -91,6 +91,21 @@ public class MainActivity extends Activity {
     public class Bridge {
         @JavascriptInterface public String catalogoEmbutido() { return lerAsset("catalogo.json"); }
         @JavascriptInterface public String assistidosSemente() { return lerAsset("assistidos.json"); }
+        @JavascriptInterface public String getMinhaLista() { return prefs.getString("minha_lista", "[]"); }
+        @JavascriptInterface public void setMinhaLista(String json) {
+            prefs.edit().putString("minha_lista", json).apply();
+        }
+        /** Busca uma URL pública (APIs sem chave: TVmaze, Wikipedia, iTunes)
+         *  pelo lado Java — sem CORS e com User-Agent próprio. O resultado
+         *  volta para window.onFetchResult(id, ok, texto). */
+        @JavascriptInterface public void buscarUrl(final String url, final String id) {
+            new Thread(new Runnable() { @Override public void run() {
+                String texto = ""; boolean ok = false;
+                try { texto = baixarTexto(url); ok = true; } catch (Exception e) { texto = ""; }
+                js("window.onFetchResult && onFetchResult(" + JSONObject.quote(id)
+                   + "," + ok + "," + JSONObject.quote(texto) + ")");
+            } }).start();
+        }
         @JavascriptInterface public String getAssistidos() { return prefs.getString("assistidos", ""); }
         @JavascriptInterface public void setAssistidos(String json) {
             prefs.edit().putString("assistidos", json).apply();
@@ -199,7 +214,7 @@ public class MainActivity extends Activity {
     static String baixarTexto(String url) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000); c.setReadTimeout(20000);
-        c.setRequestProperty("User-Agent", "Locadora/1.0.0");
+        c.setRequestProperty("User-Agent", "Locadora/1.1.0");
         try (BufferedReader r = new BufferedReader(
                 new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder(); String l;
@@ -212,7 +227,7 @@ public class MainActivity extends Activity {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(20000); c.setReadTimeout(60000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "Locadora/1.0.0");
+        c.setRequestProperty("User-Agent", "Locadora/1.1.0");
         try (InputStream in = c.getInputStream();
              FileOutputStream out = new FileOutputStream(destino)) {
             byte[] buf = new byte[16384]; int n;
