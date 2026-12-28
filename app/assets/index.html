@@ -91,6 +91,17 @@ body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;backgrou
 .fontopts button.on{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
 #fontePequena{font-size:14px}#fonteNormal{font-size:17px}#fonteGrande{font-size:20px}
 h3.sec{color:var(--txt);margin:4px 0 6px;font-size:calc(21px*var(--f))}
+
+/* ---------- trailer dentro do app ---------- */
+.trailerModal{position:fixed;inset:0;z-index:100;background:rgba(5,5,7,.97);display:flex;flex-direction:column}
+.trailerTop{display:flex;align-items:center;gap:10px;padding:14px 16px 10px}
+.trailerTop b{flex:1;min-width:0;font-size:calc(18px*var(--f));line-height:1.25}
+.trailerFechar{flex:0 0 auto;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 16px;font-weight:800;font-size:calc(15.5px*var(--f))}
+.trailerPalco{width:100%;aspect-ratio:16/9;background:#000;position:relative}
+.trailerPalco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailerAviso{padding:16px;color:#e9e1d2;font-size:calc(16px*var(--f));line-height:1.55;text-align:center}
+.trailerAcoes{padding:4px 16px 18px}
+@media (orientation:landscape){.trailerPalco{flex:1;aspect-ratio:auto}.trailerTop{padding:8px 16px 6px}.trailerAcoes{padding:2px 16px 10px}.trailerAcoes .btn{margin-top:6px;padding:10px}}
 </style>
 </head>
 <body>
@@ -149,6 +160,20 @@ h3.sec{color:var(--txt);margin:4px 0 6px;font-size:calc(21px*var(--f))}
     <button class="back" onclick="show('inicio')">← voltar</button>
     <h3 class="sec">Minha biblioteca</h3>
     <p class="txt">Toque num título pra abrir a ficha e mudar o estado (assistindo, já acabei ou já assisti). O botão Tirar remove da biblioteca.</p><div id="listaAssistidos"></div>
+  </div>
+</div>
+
+
+<div id="trailerModal" class="trailerModal hidden" role="dialog" aria-label="Trailer">
+  <div class="trailerTop">
+    <b id="trailerTitulo">Trailer</b>
+    <button class="trailerFechar" onclick="fecharTrailer()">✕ Fechar</button>
+  </div>
+  <div class="trailerPalco" id="trailerPalco"></div>
+  <div class="trailerAviso" id="trailerAviso"></div>
+  <div class="trailerAcoes">
+    <button class="btn btn2" onclick="abrirTrailerNoYoutube()">Abrir no YouTube (se não tocar aqui)</button>
+    <button class="btn" onclick="fecharTrailer()">← Voltar pra ficha</button>
   </div>
 </div>
 
@@ -459,13 +484,95 @@ function renderEscondidos(){
   }).join(''):'<p class="txt">Nenhum título escondido.</p>';
 }
 
-/* ---------- trailer ---------- */
+/* ---------- trailer dentro do app ----------
+   Localiza o vídeo por busca pública do YouTube (sem chave), confere o
+   título do resultado e toca incorporado (youtube-nocookie) num modal
+   da própria Locadora, sem sair do app. Sem ID confiável, não inventa:
+   mostra o aviso no modal e oferece "Abrir no YouTube" como reserva
+   (a página de busca do YouTube não pode ser incorporada — ela bloqueia
+   iframe de outros sites). */
+var _trailerAtual=null;
+function consultaTrailer(titulo,ano){
+  return titulo+(ano?' '+ano:'')+' trailer oficial dublado legendado';
+}
+function extrairTrailerId(html,titulo,ano){
+  if(!html) return '';
+  var palavras=norm(titulo).split(/[^a-z0-9]+/).filter(function(w){return w.length>2;});
+  var frase=norm(titulo), melhor='', melhorNota=0, vistos={};
+  var re=/"videoId":"([A-Za-z0-9_-]{11})"/g, m;
+  while((m=re.exec(html))){
+    var id=m[1]; if(vistos[id]) continue; vistos[id]=1;
+    var trecho=html.slice(m.index,m.index+3000);
+    var tm=trecho.match(/"title":\{"runs":\[\{"text":"((?:\\.|[^"\\])*)"/);
+    if(!tm) continue;
+    var nomeVideo='';
+    try{nomeVideo=JSON.parse('"'+tm[1]+'"');}catch(e){continue;}
+    var n=norm(nomeVideo);
+    if(n.indexOf('trailer')<0) continue;
+    var nota=0;
+    if(n.indexOf(frase)>=0) nota+=6;
+    palavras.forEach(function(w){ if(n.indexOf(w)>=0) nota+=2; });
+    if(!nota) continue;
+    if(n.indexOf('oficial')>=0) nota+=2;
+    if(n.indexOf('dublado')>=0||n.indexOf('legendado')>=0) nota+=2;
+    if(ano&&n.indexOf(String(ano))>=0) nota+=1;
+    if(nota>melhorNota){melhorNota=nota;melhor=id;}
+  }
+  return melhorNota>=4?melhor:'';
+}
+function trailerCache(){try{return JSON.parse(localStorage.getItem('trailerIds')||'{}');}catch(e){return {};}}
 function assistirTrailer(titulo,ano){
-  var consulta=titulo+(ano?' '+ano:'')+' trailer oficial dublado legendado';
-  abrirUrl('https://www.youtube.com/results?search_query='+encodeURIComponent(consulta));
+  var consulta=consultaTrailer(titulo,ano);
+  _trailerAtual={titulo:titulo,ano:ano||'',consulta:consulta,videoId:''};
+  var modal=document.getElementById('trailerModal');
+  document.getElementById('trailerTitulo').textContent='Trailer — '+titulo;
+  document.getElementById('trailerPalco').innerHTML='';
+  document.getElementById('trailerAviso').textContent='Procurando o trailer… ▶';
+  modal.classList.remove('hidden');
+  var cache=trailerCache(), guardado=cache[norm(titulo)];
+  if(guardado){tocarTrailer(guardado);return;}
+  bridgeFetch('https://www.youtube.com/results?search_query='
+    +encodeURIComponent(consulta)+'&hl=pt-BR&gl=BR').then(function(html){
+    if(!_trailerAtual||_trailerAtual.titulo!==titulo) return; // fechou/trocou
+    var id=extrairTrailerId(html,titulo,ano);
+    if(id){
+      var c=trailerCache(); c[norm(titulo)]=id;
+      try{localStorage.setItem('trailerIds',JSON.stringify(c));}catch(e){}
+      tocarTrailer(id);
+    }else{
+      document.getElementById('trailerAviso').textContent=
+        'Não achei um trailer confiável pra tocar aqui dentro agora. '
+        +'Toque em "Abrir no YouTube" pra ver a busca por lá.';
+    }
+  });
+}
+function tocarTrailer(id){
+  if(_trailerAtual) _trailerAtual.videoId=id;
+  document.getElementById('trailerAviso').textContent='';
+  document.getElementById('trailerPalco').innerHTML=
+    '<iframe src="https://www.youtube-nocookie.com/embed/'+id
+    +'?autoplay=1&playsinline=1&rel=0&hl=pt-BR" title="Trailer" '
+    +'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" '
+    +'allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+}
+function fecharTrailer(){
+  var modal=document.getElementById('trailerModal');
+  if(!modal||modal.classList.contains('hidden')) return false;
+  document.getElementById('trailerPalco').innerHTML=''; // para o vídeo
+  modal.classList.add('hidden');
+  _trailerAtual=null;
+  return true;
+}
+function abrirTrailerNoYoutube(){
+  if(!_trailerAtual) return;
+  var url=_trailerAtual.videoId
+    ?'https://www.youtube.com/watch?v='+_trailerAtual.videoId
+    :'https://www.youtube.com/results?search_query='
+      +encodeURIComponent(_trailerAtual.consulta);
+  abrirUrl(url);
 }
 function botaoTrailerHTML(t){
-  return '<button class="btn btn2" onclick="assistirTrailer(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\',\''+esc(t.ano||'')+'\')">▶ Assistir trailer (YouTube)</button>';
+  return '<button class="btn btn2" onclick="assistirTrailer(\''+esc(t.titulo_pt).replace(/'/g,"\\'")+'\',\''+esc(t.ano||'')+'\')">▶ Assistir trailer</button>';
 }
 
 /* ---------- tela inicial: sem já assisti/acabei, sem escondidos ---------- */
@@ -928,6 +1035,7 @@ function show(nome,manterRolagem){
   if(!manterRolagem) window.scrollTo(0,0);
 }
 window.handleBack=function(){
+  if(fecharTrailer()) return true;
   if(telaAtual==='detalhe'){show(detalheOrigem);return true;}
   if(telaAtual==='assistidos'){show('inicio');return true;}
   if(telaAtual!=='inicio'){show('inicio');return true;}

@@ -31,7 +31,7 @@ console.assert(!html.includes('class="lights"'), 'sem pontinhos de marquise');
 // resenha / escondidos / trailer / inicial
 for (const marca of ['resenhaHTML','salvarResenha','apagarResenha','Minha resenha',
     'esconderTitulo','restaurarEscondido','estaEscondido','Não quero assistir',
-    'listaEscondidos','assistirTrailer','Assistir trailer (YouTube)','visivelInicio',
+    'listaEscondidos','assistirTrailer','Assistir trailer','visivelInicio',
     'renderEscondidos'])
   console.assert(html.includes(marca), 'faltando no HTML:', marca);
 console.assert(html.includes("estado!=='acabei'&&estado!=='assistido'"), 'inicial sem já assisti');

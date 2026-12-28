@@ -16,7 +16,9 @@ import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebChromeClient;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import org.json.JSONArray;
@@ -39,6 +41,9 @@ public class MainActivity extends Activity {
     static final String VERSAO_URL =
         "https://raw.githubusercontent.com/ominiraatelie-cpu/Locadora/main/versao.json";
     private WebView web;
+    private FrameLayout raiz;
+    private View telaCheia;
+    private WebChromeClient.CustomViewCallback telaCheiaCallback;
     private Toast toastAtual;
     private SharedPreferences prefs;
 
@@ -58,15 +63,56 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        // Trailer incorporado: tocar sem exigir outro toque e permitir
+        // tela cheia do player dentro do app.
+        s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onShowCustomView(View view, CustomViewCallback cb) {
+                if (telaCheia != null) { cb.onCustomViewHidden(); return; }
+                telaCheia = view; telaCheiaCallback = cb;
+                web.setVisibility(View.GONE);
+                raiz.addView(view, new FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT));
+            }
+            @Override public void onHideCustomView() { sairTelaCheia(); }
+        });
         web.addJavascriptInterface(new Bridge(), "LocadoraNative");
-        setContentView(web);
+        raiz = new FrameLayout(this);
+        raiz.setBackgroundColor(0xFF0D0D0F);
+        raiz.addView(web, new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(raiz);
         web.loadUrl("file:///android_asset/index.html");
         // Reagenda avisos de episódios já conhecidos
         Notifier.reagendar(this);
     }
 
+    private void sairTelaCheia() {
+        if (telaCheia == null) return;
+        raiz.removeView(telaCheia);
+        telaCheia = null;
+        web.setVisibility(View.VISIBLE);
+        if (telaCheiaCallback != null) {
+            telaCheiaCallback.onCustomViewHidden();
+            telaCheiaCallback = null;
+        }
+    }
+
+    @Override protected void onPause() {
+        super.onPause();
+        if (web != null) web.onPause(); // pausa trailer ao sair do app
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (web != null) web.onResume();
+    }
+
     @Override public void onBackPressed() {
+        if (telaCheia != null) { sairTelaCheia(); return; }
         web.evaluateJavascript("window.handleBack ? window.handleBack() : false",
             new android.webkit.ValueCallback<String>() {
                 @Override public void onReceiveValue(String v) {
@@ -319,7 +365,10 @@ public class MainActivity extends Activity {
     static String baixarTexto(String url) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000); c.setReadTimeout(20000);
-        c.setRequestProperty("User-Agent", "Locadora/1.2.0");
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) "
+                + "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 "
+                + "Mobile Safari/537.36 Locadora/1.4.0");
+        c.setRequestProperty("Accept-Language", "pt-BR,pt;q=0.9");
         try (BufferedReader r = new BufferedReader(
                 new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
             StringBuilder sb = new StringBuilder(); String l;
@@ -332,7 +381,10 @@ public class MainActivity extends Activity {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(20000); c.setReadTimeout(60000);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "Locadora/1.2.0");
+        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) "
+                + "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 "
+                + "Mobile Safari/537.36 Locadora/1.4.0");
+        c.setRequestProperty("Accept-Language", "pt-BR,pt;q=0.9");
         try (InputStream in = c.getInputStream();
              FileOutputStream out = new FileOutputStream(destino)) {
             byte[] buf = new byte[16384]; int n;
