@@ -1,8 +1,8 @@
 {
   "app": "Locadora",
-  "versao": "1.0.0",
-  "codigo_versao": 1,
-  "catalogo_atualizado_em": "2026-12-26",
+  "versao": "1.1.0",
+  "codigo_versao": 2,
+  "catalogo_atualizado_em": "2026-12-28",
   "apk_url": null,
-  "notas": "Backend criado. APK ainda não publicado."
+  "notas": "Busca na internet dentro do app. APK entregue pela conversa; Release ainda não publicada."
 }

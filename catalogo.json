@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-26",
+  "gerado_em": "2026-12-28",
   "conta": "@suuh.anselmo",
   "cobertura": {
     "total_contado": 3022,
@@ -11,6 +11,39 @@
     "observacao": "O Instagram contou 3.022 salvos, mas retornou 2.590 na varredura completa de 26/12/2026 (432 não retornados pela plataforma, limitação conhecida). Dos retornados, 1.123 são Reels; 239 passaram por análise profunda (legenda, hashtags, conta, coleção 'filmes' e media-understanding); 18 Reels tratam de filme/série, gerando 30 títulos confirmados. Streaming e pôsteres checados em 26/12/2026."
   },
   "titulos": [
+    {
+      "id": "o-gerente-da-noite",
+      "titulo_pt": "O Gerente da Noite",
+      "titulo_original": "The Night Manager",
+      "tipo": "serie",
+      "ano": 2016,
+      "duracao": "2 temporadas • 12 episódios",
+      "generos": [
+        "Drama",
+        "Suspense",
+        "Espionagem"
+      ],
+      "sinopse": "Jonathan Pine, ex-soldado que trabalha como gerente noturno de um hotel de luxo, é recrutado pela inteligência britânica para se infiltrar no círculo de Richard Roper, um traficante de armas carismático e perigoso. Com Tom Hiddleston e Hugh Laurie, baseada no romance de John le Carré. A 2ª temporada estreou em janeiro de 2026, quase dez anos depois da primeira; a 3ª já foi encomendada, ainda sem data.",
+      "poster_url": "https://static.tvmaze.com/uploads/images/medium_portrait/606/1515144.jpg",
+      "poster_pt": false,
+      "streaming_br": {
+        "assinatura": [
+          "Prime Video"
+        ],
+        "gratis": [],
+        "aluguel_compra": [],
+        "checado_em": "2026-12-28",
+        "fontes": [
+          "https://www.aboutamazon.com/news/entertainment/night-manager-season-2-prime-video",
+          "https://www.omelete.com.br/series-tv/o-gerente-da-noite-segunda-temporada-data-de-estreia-prime-video",
+          "https://guiadeseriados.com.br/2026/12/10/o-gerente-da-noite-o-que-ja-sabemos-da-3a-temporada-e-o-que-esperar/"
+        ],
+        "observacao": "As duas temporadas estão no Prime Video fora do Reino Unido; a 2ª estreou em 11/01/2026 e terminou em 01/02/2026. A 3ª temporada foi encomendada, sem data de estreia."
+      },
+      "fontes_reels": [],
+      "evidencia": "Fora dos salvos: título procurado pela Suellen na busca da Locadora em 2026-12-28.",
+      "origem": "busca_da_suellen_2026-12-28"
+    },
     {
       "id": "amarracao-do-amor",
       "titulo_pt": "Amarração do Amor",
